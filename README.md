@@ -1,321 +1,50 @@
-# ARCBOS Website (Static)
+# arcbos.com
 
-A quiet, clean, white-background website designed for commercial credibility and long-term maintainability.
+The public website of Shanghai ARCBOS Systems Ltd. Plain static HTML, served by GitHub Pages from the root of `main`. A merge to `main` changes the live site.
 
-## Deploy on GitHub Pages
+This repository is public. Do not commit internal notes, unconfirmed plans, customer details or prompts, and keep them out of commit messages and branch names.
 
-1. Create a GitHub repository (e.g. `arcbos-website`)
-2. Commit and push all files in this folder
-3. In GitHub: Settings → Pages
-   - Source: Deploy from a branch
-   - Branch: `main` / `(root)`
-4. Optional: Add a `CNAME` file at repository root for a custom domain.
+## Change the text
 
-## Structure
+1. Edit `_src/en.json`. Shared details such as the address, email and status date are in `_src/site.json`.
+2. Run `python3 _tools/build.py`.
+3. Run `python3 _tools/check.py`.
+4. Commit the source and the generated pages together, and open a pull request.
 
-- `/partials/header.html` and `/partials/footer.html` are included at runtime via `/assets/js/core.js`
-- Page content lives in each `index.html` under section folders
-- CSS is split into:
-  - `/assets/css/core.css` (layout + typography)
-  - `/assets/css/components.css` (header/footer components)
+Do not edit the generated `index.html` files. The check fails if they differ from `_src`.
 
-## Notes
+## Layout
 
-- Replace `/assets/favicon.ico` when ready
-- Replace `ARCBOS` text logo with `/assets/logo.svg` when ready
+| Path | What it is |
+|---|---|
+| `_src/` | Text, page templates, site details and the list of old addresses that redirect |
+| `_tools/` | Build and check scripts. Python 3 standard library, no packages to install |
+| `assets/` | CSS, the menu script, fonts and logo |
+| everything else | Generated pages |
 
+GitHub Pages does not publish folders that start with an underscore. Do not add a `.nojekyll` file, because that would publish them.
 
----
+Earlier versions of this README said that a build step should live in a new repository. That rule no longer applies: the site stays here, so its address and history stay in one place, and one small script keeps the shared header, footer and metadata the same on every page.
 
-# ARCBOS Website — Local Development & Content Guide
+## Rules
 
-This repository contains the static website for **ARCBOS Systems Inc.**
-The site is intentionally **simple, deterministic, and audit-friendly**.
+- Say only what is true today. Mark goals as goals and later work as later. The company owner confirms any change to product status before it is published.
+- Update `status_date_en` in `_src/site.json` whenever the project status changes.
+- Every old address must keep working. Add moved pages to `redirects` in `_src/site.json`.
+- `/contact/` is linked from other sites and must stay where it is.
+- No analytics, cookies or third-party requests. If that changes, update the privacy page first.
+- Leave `CNAME` alone.
 
-No framework.
-No build step.
-No runtime dependency.
-
----
-
-## 1. Project Philosophy (Important)
-
-This site follows these non-negotiable principles:
-
-* **Static first**
-  All pages are plain HTML. No React, no Vue, no SSG.
-
-* **CSS is authoritative**
-  Layout, spacing, and visual rhythm are controlled only via CSS.
-  HTML structure must remain stable.
-
-* **Predictability over cleverness**
-  Future engineers should understand the site in minutes, not hours.
-
-* **No automatic magic**
-  Nothing auto-builds, auto-syncs, or auto-generates.
-
----
-
-## 2. Directory Structure (Canonical)
-
-```
-/
-├─ assets/
-│  ├─ css/
-│  │  ├─ core.css        # Global tokens, layout, typography (DO NOT inline)
-│  │  └─ components.css  # Header, footer, reusable UI blocks
-│  └─ js/
-│     └─ core.js         # Minimal JS (includes + small helpers)
-│
-├─ partials/
-│  ├─ header.html        # Global header
-│  └─ footer.html        # Global footer
-│
-├─ products/
-│  ├─ index.html
-│  ├─ snowbot.html
-│  ├─ mowbot.html
-│  └─ patrolbot.html
-│
-├─ platforms/
-├─ systems/
-├─ industries/
-├─ resources/
-├─ company/
-├─ contact/
-├─ privacy/
-├─ store/
-│
-└─ index.html            # Homepage
-```
-
-**Rules**
-
-* Never duplicate header/footer markup in page files
-* Never move CSS files out of `/assets/css/`
-* Never add a second footer or header
-
----
-
-## 3. How Header & Footer Work
-
-### Header
-
-* Loaded via:
-
-  ```html
-  <div data-include="/partials/header.html"></div>
-  ```
-* Styled exclusively in `components.css`
-* Height controlled by `--header-h` in `core.css`
-
-### Footer
-
-* Loaded via:
-
-  ```html
-  <div data-include="/partials/footer.html"></div>
-  ```
-* Background color: `--surface`
-* Copyright year:
-
-  ```html
-  <span id="footer-year"></span>
-  ```
-
-  Automatically populated via JS
-
-⚠️ **Never remove the `©` symbol**
-It must remain in the HTML, not CSS.
-
----
-
-## 4. CSS Responsibilities (Strict)
-
-### `assets/css/core.css`
-
-Used for:
-
-* CSS variables (`--bg`, `--surface`, `--text`, etc.)
-* Typography (`h1`, `p`, `.section`)
-* Layout rhythm (section padding, grids)
-
-**DO NOT**
-
-* Style header or footer here
-* Style icons here
-
----
-
-### `assets/css/components.css`
-
-Used for:
-
-* Header
-* Footer
-* Buttons
-* Icons
-* Navigation
-
-**This file is always loaded from:**
-
-```
-/assets/css/components.css
-```
-
-If changes do not apply:
-
-* Check DevTools → Network → components.css
-* Confirm request path is `/assets/css/components.css`
-
----
-
-## 5. Content Editing Guide (Non-Engineers)
-
-### Editing Text
-
-* Edit only inside page HTML files
-* Do **not** change class names
-* Do **not** add inline styles
-
-Example (safe):
-
-```html
-<p>
-  Quietly engineered commercial robotics for outdoor operations.
-</p>
-```
-
-Example (not allowed):
-
-```html
-<p style="margin-top:40px;color:red">
-```
-
----
-
-### Adding a New Page
-
-1. Copy an existing page folder (e.g. `/products/`)
-2. Update text content only
-3. Ensure header/footer includes remain untouched
-
----
-
-## 6. Icons Policy (Final)
-
-* SVG icons are **inline SVG**
-* Stroke-based icons preferred
-* Color controlled by `currentColor`
-* No external icon libraries
-* No icon fonts
-
-### LinkedIn
-
-* Icon-only is acceptable
-* Text label may be removed for visual clarity
-
-### Store
-
-* **Icon + text ("Store") must both exist**
-* Icon must remain stroke-based (no solid fill)
-
----
-
-## 7. Local Development
-
-You do **not** need a build tool.
-
-### Option A: Simple HTTP Server
+## Preview
 
 ```bash
 python3 -m http.server
 ```
 
-Then open:
+## Undo a release
 
-```
-http://localhost:8000
-```
+Revert the merge commit with `git revert -m 1 <merge commit>`, open a pull request, merge it, then check the live pages. The site before the 2026 rebuild is commit `d944ff8`.
 
-### Option B: Direct File Open
+## Font
 
-Works for most pages, but header/footer includes may not load.
-
----
-
-## 8. Git Workflow (Authoritative)
-
-### Pull latest changes
-
-```bash
-git pull origin main
-```
-
-### Make edits
-
-* Edit files locally
-* Save changes
-
-### Commit
-
-```bash
-git add .
-git commit -m "Update content / layout"
-```
-
-### Push to GitHub
-
-```bash
-git push origin main
-```
-
-⚠️ **GitHub Pages updates are not instant**
-Expect 30–120 seconds delay.
-
----
-
-## 9. Common Mistakes to Avoid
-
-* Editing cached CSS in browser and assuming it’s saved
-* Changing `section-muted` instead of checking section class
-* Removing semantic HTML for visual tweaks
-* Adding new CSS files unnecessarily
-* Using inline SVG with hardcoded `fill="#000"`
-
----
-
-## 10. Ownership Boundary
-
-This site is:
-
-* **Engineering-owned**
-* **Design-frozen**
-* **Content-flexible**
-
-If something looks wrong:
-
-1. Inspect element
-2. Confirm CSS file path
-3. Confirm class name
-4. Then change — never guess
-
----
-
-## 11. Final Note
-
-This repository is designed so that:
-
-> A competent engineer can safely modify it
-> **without understanding its entire history**
-
-If future changes require a framework, build step, or CMS —
-that should happen in a **new repository**, not this one.
-
----
-
-**End of document.**
-
----
-
+Archivo is used under the SIL Open Font License, included in `assets/fonts/`.

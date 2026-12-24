@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Technology: teaching a machine when to stop | ARCBOS</title>
+<meta name="description" content="Why autonomous snow removal is hard, what Autonomy Capability Integrity (ACI) means, and how ARCBOS plans to test it. Research in progress.">
+<link rel="canonical" href="https://arcbos.com/technology/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ARCBOS">
+<meta property="og:url" content="https://arcbos.com/technology/">
+<meta property="og:title" content="Technology: teaching a machine when to stop | ARCBOS">
+<meta property="og:description" content="Why autonomous snow removal is hard, what Autonomy Capability Integrity (ACI) means, and how ARCBOS plans to test it. Research in progress.">
+<link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/archivo-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>document.documentElement.className="js"</script>
+<script src="/assets/js/menu.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="ARCBOS home">ARCBOS</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" data-open="Menu" data-close="Close">Menu</button>
+    <nav id="menu" class="menu">
+      <a class="btn menu-cta" href="/contact/#pilot">Discuss a pilot</a>
+      <ul><li><a href="/snowbot/">SnowBot</a></li><li><a href="/technology/" aria-current="page">Technology</a></li><li><a href="/pilot/">Pilots</a></li><li><a href="/company/">Company</a></li><li><a href="/contact/">Contact</a></li></ul>
+      <a class="btn header-cta" href="/contact/#pilot">Discuss a pilot</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<section class="hero"><div class="wrap">
+  <p class="label">Research in progress</p>
+  <h1>A route is easy to draw. Judgment is harder.</h1>
+  <p class="intro">A snow machine that works alone has to notice when conditions have moved past what it can handle. That is the problem we spend the most time on.</p>
+</div></section>
+<section><div class="wrap split">
+  <h2>What snow does to a robot</h2>
+  <ul class="cards two"><li class="card"><h3>It hides the ground</h3><p>Lane lines and curbs disappear. Snow piles change the shape of a site overnight, so yesterday's map no longer matches.</p></li><li class="card"><h3>It takes away grip</h3><p>Tracks slip on packed snow and ice. Distance measured from the tracks can be wrong just when it matters.</p></li><li class="card"><h3>It pushes back</h3><p>Dry powder and wet slush load the auger very differently. Drive and clearing effort have to be balanced second by second.</p></li><li class="card"><h3>It gets in the way of signals</h3><p>Sensors get covered and networks drop. The machine cannot depend on someone far away to keep it safe.</p></li></ul>
+</div></section>
+<section class="tint"><div class="wrap split">
+  <h2>Autonomy Capability Integrity</h2>
+  <div class="prose">
+    <p>Each of these problems is usually handled by itself. Our research looks at them together, because on a real site they arrive together.</p>
+    <p>The idea is to turn position confidence, track grip, snow load and communications into one running estimate of how much control the machine has left. That estimate then sets what it is allowed to do next: continue, slow down, change the job or stop.</p>
+    <p class="note">ACI is a working name for our research. It is not a standard or a finished product feature, and we have no performance results to publish yet.</p>
+  </div>
+</div></section>
+<section><div class="wrap split">
+  <h2>How we plan to check it</h2>
+  <div class="prose">
+    <p>A smooth demo proves little. We want tests that can be repeated and that include things going wrong.</p>
+    <ul class="rows"><li class="is-1"><strong>Reduced sensing.</strong> Compare positioning in normal conditions with covered sensors and changed surroundings, and see whether the machine notices the difference.</li><li class="is-2"><strong>Slip and load.</strong> Measure how driving and clearing affect each other in dry snow, wet snow and jams.</li><li class="is-3"><strong>Lost connection.</strong> Cut the network on purpose and check what the machine does by itself, and what happens when the link returns.</li><li class="is-4"><strong>Cold.</strong> Measure usable energy, charging limits and electrical protection on real hardware at low temperature.</li></ul>
+    <p class="note">A protective stop can be the right result. We do not count longer running time as better autonomy by itself.</p>
+  </div>
+</div></section>
+<section class="tint"><div class="wrap split">
+  <h2>What we build and what we buy</h2>
+  <div class="prose"><p>ARCBOS leads product definition, core engineering, system integration and quality requirements. Motors, sensors, batteries and other mature components come from established suppliers.</p></div>
+</div></section>
+<section class="end"><div class="wrap">
+  <h2>Work on a related problem?</h2>
+  <p class="intro">We are glad to hear from researchers, component suppliers and people who run winter operations.</p>
+  <p class="actions"><a class="btn" href="/contact/#pilot">Discuss a pilot</a> <a class="more" href="/contact/#other">Other contacts</a></p>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>SnowBot is in engineering development.</p>
+    <p><strong>Shanghai ARCBOS Systems Ltd</strong><br>7F, No. 348 Gongyuan Road, Qingpu District, Shanghai, China</p>
+    <div class="footer-bottom">
+      <span>© 2026 Shanghai ARCBOS Systems Ltd</span>
+      <span class="footer-links"><a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
