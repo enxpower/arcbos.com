@@ -8,12 +8,20 @@
 <link rel="canonical" href="https://arcbos.com/snowbot/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ARCBOS">
+<meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://arcbos.com/snowbot/">
 <meta property="og:title" content="SnowBot: an electric snow-clearing robot in development">
 <meta property="og:description" content="What SnowBot is, how it is designed to clear a commercial site, how safety is handled on the machine, and what is still in development.">
+<meta property="og:image" content="https://arcbos.com/assets/og/snowbot-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SnowBot: an electric snow-clearing robot in development">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D0F11">
 <link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/logo/icon-180.png">
 <link rel="preload" href="/assets/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/archivo-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/oswald-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script>document.documentElement.className="js"</script>
 <script src="/assets/js/menu.js" defer></script>
@@ -22,7 +30,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="ARCBOS home">ARCBOS</a>
+    <a class="brand" href="/"><img src="/assets/logo/arcbos-logo-dark.svg" width="323" height="96" alt="ARCBOS home"></a>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" data-open="Menu" data-close="Close">Menu</button>
     <nav id="menu" class="menu">
       <a class="btn menu-cta" href="/contact/#pilot">Discuss a pilot</a>
@@ -32,7 +40,12 @@
   </div>
 </header>
 <main id="main" tabindex="-1">
-<section class="hero"><div class="wrap">
+<section class="hero dark pictured">
+<figure>
+  <picture><source type="image/avif" srcset="/assets/img/snowbot-still-640.avif 640w, /assets/img/snowbot-still-960.avif 960w, /assets/img/snowbot-still-1280.avif 1280w, /assets/img/snowbot-still-1672.avif 1672w" sizes="100vw"><source type="image/webp" srcset="/assets/img/snowbot-still-640.webp 640w, /assets/img/snowbot-still-960.webp 960w, /assets/img/snowbot-still-1280.webp 1280w, /assets/img/snowbot-still-1672.webp 1672w" sizes="100vw"><img src="/assets/img/snowbot-still-1280.jpg" srcset="/assets/img/snowbot-still-640.jpg 640w, /assets/img/snowbot-still-960.jpg 960w, /assets/img/snowbot-still-1280.jpg 1280w, /assets/img/snowbot-still-1672.jpg 1672w" sizes="100vw" width="1672" height="941" alt="Rendering of SnowBot from the front left, showing the auger housing, discharge chute and rubber tracks" fetchpriority="high"></picture>
+  <figcaption class="wrap">Design rendering. The finished machine may look different.</figcaption>
+</figure>
+<div class="wrap">
   <p class="label">In engineering development</p>
   <h1>A snow machine designed around working on its own</h1>
   <p class="intro">SnowBot is being developed as a fully electric tracked robot for commercial snow removal. The chassis, snow-clearing unit, power, controls and sensing are being designed together as one machine, instead of adding navigation to an existing snowblower.</p>
@@ -41,14 +54,22 @@
   <h2>We did not reinvent the auger</h2>
   <p class="intro">Augers, impellers, tracks and drivetrains have been proven over decades by companies that know them well. We build on that work. Our own effort goes into making these parts work together safely without a driver on board.</p>
 </div></section>
-<section class="tint"><div class="wrap">
+<section class="dark"><div class="wrap">
   <h2>Six modules, one machine</h2>
-  <ol class="cards numbered"><li class="is-1"><strong>Chassis and drive.</strong> Tracks, transmission and the frame that carries the load.</li><li class="is-2"><strong>Snow clearing.</strong> Auger, impeller and the chute that directs the snow.</li><li class="is-3"><strong>Energy.</strong> Battery, power distribution and cold-weather management.</li><li class="is-4"><strong>Electrical control.</strong> Motor drives, vehicle controller and safety interfaces.</li><li class="is-5"><strong>Sensing and autonomy.</strong> Positioning, mapping, route planning and awareness of surroundings.</li><li class="is-6"><strong>Service.</strong> Charging, maintenance access and on-site support.</li></ol>
+  <ol class="cards modules"><li><svg class="icon" viewBox="0 0 64 60" aria-hidden="true"><rect x="4" y="22" width="56" height="22" rx="11"/><circle cx="15" cy="33" r="5"/><circle cx="49" cy="33" r="5"/><path d="M26 33h12M14 22v-8h36v8"/></svg><p><strong>Chassis and drive.</strong> Tracks, transmission and the frame that carries the load.</p></li><li><svg class="icon" viewBox="0 0 64 60" aria-hidden="true"><path d="M6 14h52v32H6zM6 30h52"/><path d="M12 40c4 0 4-20 8-20s4 20 8 20M36 40c4 0 4-20 8-20s4 20 8 20"/></svg><p><strong>Snow clearing.</strong> Auger, impeller and the chute that directs the snow.</p></li><li><svg class="icon" viewBox="0 0 64 60" aria-hidden="true"><rect x="6" y="16" width="48" height="28" rx="3"/><path d="M54 25h5v10h-5M15 23v14M24 23v14M33 23v14"/></svg><p><strong>Energy.</strong> Battery, power distribution and cold-weather management.</p></li><li><svg class="icon" viewBox="0 0 64 60" aria-hidden="true"><rect x="18" y="16" width="28" height="28" rx="2"/><path d="M26 16V8M38 16V8M26 52v-8M38 52v-8M18 24h-9M18 36h-9M55 24h-9M55 36h-9"/></svg><p><strong>Electrical control.</strong> Motor drives, vehicle controller and safety interfaces.</p></li><li><svg class="icon" viewBox="0 0 64 60" aria-hidden="true"><circle cx="32" cy="44" r="4"/><path d="M22 36a14 14 0 0 1 20 0M14 28a25 25 0 0 1 36 0M6 20a37 37 0 0 1 52 0"/></svg><p><strong>Sensing and autonomy.</strong> Positioning, mapping, route planning and awareness of surroundings.</p></li><li><svg class="icon" viewBox="0 0 64 60" aria-hidden="true"><path d="M38 12a12 12 0 0 0-11 16L10 45a5 5 0 0 0 7 7l17-17a12 12 0 0 0 16-14l-7 7-8-2-2-8 7-7a12 12 0 0 0-2 1z"/></svg><p><strong>Service.</strong> Charging, maintenance access and on-site support.</p></li></ol>
 </div></section>
 <section id="job"><div class="wrap">
   <p class="label">Design target · Still in development</p>
   <h2>How a snow job is meant to run</h2>
-  <ol class="cards"><li class="card"><h3>Before: agree the plan</h3><p>The site is mapped before winter. The owner and our team mark work areas, no-go areas, fixed obstacles and safe places to throw snow.</p></li><li class="card"><h3>During: clear one area at a time</h3><p>SnowBot is designed to follow the plan by area and priority. If a person or vehicle comes close, if the tracks slip or if the snow is too heavy, it should slow down, change how it is clearing, or stop.</p></li><li class="card"><h3>After: hand over the record</h3><p>The site receives a record of the area covered, the route and any event that needs follow-up.</p></li></ol>
+  <ol class="stages">
+    <li><h3>Before: agree the plan</h3><div><p>The site is mapped before winter. The owner and our team mark work areas, no-go areas, fixed obstacles and safe places to throw snow.</p></div></li>
+    <li><h3>During: clear one area at a time</h3><div><p>SnowBot is designed to follow the plan by area and priority. If a person or vehicle comes close, if the tracks slip or if the snow is too heavy, it should slow down, change how it is clearing, or stop.</p>
+      <figure>
+        <picture><source type="image/avif" srcset="/assets/img/snowbot-clearing-640.avif 640w, /assets/img/snowbot-clearing-960.avif 960w, /assets/img/snowbot-clearing-1280.avif 1280w, /assets/img/snowbot-clearing-1672.avif 1672w" sizes="(min-width:1200px) 790px, 100vw"><source type="image/webp" srcset="/assets/img/snowbot-clearing-640.webp 640w, /assets/img/snowbot-clearing-960.webp 960w, /assets/img/snowbot-clearing-1280.webp 1280w, /assets/img/snowbot-clearing-1672.webp 1672w" sizes="(min-width:1200px) 790px, 100vw"><img src="/assets/img/snowbot-clearing-1280.jpg" srcset="/assets/img/snowbot-clearing-640.jpg 640w, /assets/img/snowbot-clearing-960.jpg 960w, /assets/img/snowbot-clearing-1280.jpg 1280w, /assets/img/snowbot-clearing-1672.jpg 1672w" sizes="(min-width:1200px) 790px, 100vw" width="1672" height="941" alt="Rendering of SnowBot clearing snow at night beside an industrial building" loading="lazy" decoding="async"></picture>
+        <figcaption>Design rendering of the intended operation. This is not a photo of a working machine.</figcaption>
+      </figure></div></li>
+    <li><h3>After: hand over the record</h3><div><p>The site receives a record of the area covered, the route and any event that needs follow-up.</p></div></li>
+  </ol>
 </div></section>
 <section class="tint"><div class="wrap">
   <h2>Safety rules live on the machine</h2>
@@ -64,14 +85,15 @@
   <h2>Why there is no spec sheet here</h2>
   <p class="intro">Runtime, clearing rate and temperature limits only mean something once they are measured on the real machine. Until then we leave them out. If your site has a hard requirement, tell us what it is.</p>
 </div></section>
-<section class="end"><div class="wrap">
+<section class="end dark"><div class="wrap">
   <h2>Think your site could be a good test?</h2>
   <p class="actions"><a class="btn" href="/contact/#pilot">Discuss a pilot</a></p>
 </div></section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <p>SnowBot is in engineering development.</p>
+    <img src="/assets/logo/arcbos-logo-dark.svg" width="323" height="96" alt="" loading="lazy">
+    <p>SnowBot is in engineering development. All product images on this site are design renderings.</p>
     <p><strong>Shanghai ARCBOS Systems Ltd</strong><br>7F, No. 348 Gongyuan Road, Qingpu District, Shanghai, China</p>
     <div class="footer-bottom">
       <span>© 2026 Shanghai ARCBOS Systems Ltd</span>

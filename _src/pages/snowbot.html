@@ -1,4 +1,9 @@
-<section class="hero"><div class="wrap">
+<section class="hero dark pictured">
+<figure>
+  {{picture:still|hero.alt|first|100vw}}
+  <figcaption class="wrap">{{c:caption.still}}</figcaption>
+</figure>
+<div class="wrap">
   <p class="label">{{hero.label}}</p>
   <h1>{{hero.title}}</h1>
   <p class="intro">{{hero.text}}</p>
@@ -7,14 +12,22 @@
   <h2>{{heritage.title}}</h2>
   <p class="intro">{{heritage.text}}</p>
 </div></section>
-<section class="tint"><div class="wrap">
+<section class="dark"><div class="wrap">
   <h2>{{modules.title}}</h2>
-  <ol class="cards numbered">{{leads:modules,6}}</ol>
+  <ol class="cards modules">{{modules}}</ol>
 </div></section>
 <section id="job"><div class="wrap">
   <p class="label">{{job.label}}</p>
   <h2>{{job.title}}</h2>
-  <ol class="cards">{{cards:job,3}}</ol>
+  <ol class="stages">
+    <li><h3>{{job.1.title}}</h3><div><p>{{job.1}}</p></div></li>
+    <li><h3>{{job.2.title}}</h3><div><p>{{job.2}}</p>
+      <figure>
+        {{picture:clearing|job.2.alt|later|(min-width:1200px) 790px, 100vw}}
+        <figcaption>{{c:caption.clearing}}</figcaption>
+      </figure></div></li>
+    <li><h3>{{job.3.title}}</h3><div><p>{{job.3}}</p></div></li>
+  </ol>
 </div></section>
 <section class="tint"><div class="wrap">
   <h2>{{safety.title}}</h2>
@@ -30,7 +43,7 @@
   <h2>{{nospec.title}}</h2>
   <p class="intro">{{nospec.text}}</p>
 </div></section>
-<section class="end"><div class="wrap">
+<section class="end dark"><div class="wrap">
   <h2>{{end.title}}</h2>
   <p class="actions"><a class="btn" href="{{u:/contact/}}#pilot">{{end.button}}</a></p>
 </div></section>

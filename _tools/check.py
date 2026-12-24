@@ -6,7 +6,7 @@
 
 Keep the --deny file outside this repository: the repository is public.
 """
-import argparse, re, subprocess, sys
+import argparse, re, struct, subprocess, sys
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -24,12 +24,12 @@ class Doc(HTMLParser):
         super().__init__()
         self.ids, self.links, self.heads, self.meta = [], [], [], {}
         self.title = self.canonical = self.refresh = self.lang = ""
-        self.visible, self._in = [], []
+        self.visible, self._in, self.figures, self.captions = [], [], [], 0
         self.feed(text)
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
-        if tag not in ("meta", "link", "br", "img"):
+        if tag not in ("meta", "link", "br", "img", "source"):
             self._in.append(tag)
         if tag == "html":
             self.lang = a.get("lang", "")
@@ -43,6 +43,13 @@ class Doc(HTMLParser):
             self.refresh = a["content"].split("url=")[1]
         elif tag == "meta":
             self.meta[a.get("name") or a.get("property")] = a.get("content")
+        if tag == "img" and "alt" not in a:
+            errors.append("image without alt: " + a.get("src", ""))
+        if tag == "img" and "/assets/img/" in a["src"]:
+            self.figures.append("figure" in self._in)
+        if tag == "figcaption":
+            self.captions += 1
+        self.links += [part.split()[0] for part in a.get("srcset", "").split(",") if part.strip()]
         for k in ("href", "src"):
             if a.get(k):
                 self.links.append(a[k])
@@ -53,7 +60,7 @@ class Doc(HTMLParser):
                 pass
 
     def handle_data(self, data):
-        if "title" in self._in:
+        if "title" in self._in and "svg" not in self._in:
             self.title += data
         elif not {"script", "style"} & set(self._in):
             self.visible.append(data)
@@ -106,6 +113,11 @@ for field in ("title", "canonical", "description"):
 for rel, d in main.items():
     if d.heads.count(1) != 1 or any(b - a > 1 for a, b in zip(d.heads, d.heads[1:])):
         errors.append(f"{rel}: heading order {d.heads}")
+    if not all(d.figures) or d.captions < len(d.figures):
+        errors.append(f"{rel}: product picture without a caption")
+    share = ROOT / d.meta["og:image"].removeprefix(BASE + "/")
+    if not share.is_file() or struct.unpack(">II", share.read_bytes()[16:24]) != (1200, 630):
+        errors.append(f"{rel}: share picture missing or not 1200x630")
     if target(d.canonical.removeprefix(BASE)) != rel:
         errors.append(f"{rel}: canonical points to {d.canonical}")
     if d.lang == "en":
