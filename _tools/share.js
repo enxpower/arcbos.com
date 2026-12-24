@@ -16,7 +16,7 @@ body{display:block;width:1200px;height:630px;min-height:0;overflow:hidden;backgr
 .photo{position:absolute;right:0;top:0;width:770px;height:433px}
 .logo{position:absolute;left:56px;top:52px;width:229px;height:68px}
 h1{position:absolute;left:56px;bottom:46px;width:1088px;max-width:none;font-size:${photo ? 60 : 96}px!important;line-height:1.14!important}
-.tag{position:absolute;right:20px;top:371px;background:#0D0F11;color:#F4F6F7;font:500 21px/1 var(--mono);padding:11px 14px;border-radius:4px}
+.tag{position:absolute;right:16px;bottom:213px;background:#0D0F11;color:#F4F6F7;font:600 38px/1 var(--sans);padding:14px 18px;border-radius:4px}
 </style><body class="dark">${photo ? '<img class="photo" src="/assets/img/snowbot-lights-1672.jpg">' : ""}
 <img class="logo" src="/assets/logo/arcbos-logo-dark.svg"><h1>${title}</h1>${photo ? `<div class="tag">${label}</div>` : ""}`;
 server.listen(0, async () => {
