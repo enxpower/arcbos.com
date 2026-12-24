@@ -1,4 +1,4 @@
-// Make the 1200x630 share pictures and the 180x180 icon. Needs Node.js with Playwright.
+// Make the 1200x630 share pictures and the icons. Needs Node.js with Playwright.
 //   node _tools/share.js
 // Run after changing a "share" text in _src/. The site build itself does not need it.
 const fs = require("fs"), path = require("path"), http = require("http");
@@ -35,8 +35,14 @@ server.listen(0, async () => {
       if (text[name].share) await shot(card(lang, text[name].share.replace(/(?<=\S)\|(?=\S)/g, "<wbr>"), text.common["share.label"], !["privacy", "terms"].includes(name)), `${root}/assets/og/${name}-${lang}.png`);
     }
   }
-  await page.setViewportSize({ width: 180, height: 180 });
-  await shot('<!doctype html><body style="margin:0;background:#0D0F11"><img src="/assets/logo/favicon.svg" style="display:block;width:148px;margin:16px">', `${root}/assets/logo/icon-180.png`);
+  for (const size of [48, 180, 512]) {
+    await page.setViewportSize({ width: size, height: size });
+    await shot(`<!doctype html><body style="margin:0;background:#0D0F11"><img src="/assets/logo/favicon.svg" style="display:block;width:${size * 0.82}px;margin:${size * 0.09}px">`, `${root}/assets/logo/icon-${size}.png`);
+  }
+  // An .ico file is a short header followed by the PNG itself.
+  const png = fs.readFileSync(`${root}/assets/logo/icon-48.png`), head = Buffer.from([0, 0, 1, 0, 1, 0, 48, 48, 0, 0, 1, 0, 32, 0, 0, 0, 0, 0, 22, 0, 0, 0]);
+  head.writeUInt32LE(png.length, 14);
+  fs.writeFileSync(root + "/favicon.ico", Buffer.concat([head, png]));
   await browser.close();
   server.close();
 });
