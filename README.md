@@ -18,8 +18,8 @@ Do not edit the generated `index.html` files. The check fails if they differ fro
 | Path | What it is |
 |---|---|
 | `_src/` | Text, page templates, site details and the list of old addresses that redirect |
-| `_tools/` | Build and check scripts. Python 3 standard library, no packages to install |
-| `assets/` | CSS, the menu script, fonts and logo |
+| `_tools/` | Build and check scripts, which need only Python 3. Two picture tools, used rarely, need more (see Pictures) |
+| `assets/` | CSS, the menu script, fonts, logo, product pictures and share pictures |
 | everything else | Generated pages |
 
 GitHub Pages does not publish folders that start with an underscore. Do not add a `.nojekyll` file, because that would publish them.
@@ -45,6 +45,13 @@ python3 -m http.server
 
 Revert the merge commit with `git revert -m 1 <merge commit>`, open a pull request, merge it, then check the live pages. The site before the 2026 rebuild is commit `d944ff8`.
 
-## Font
+## Pictures
 
-Archivo is used under the SIL Open Font License, included in `assets/fonts/`.
+- `python3 _tools/images.py FOLDER` makes every web size of the product renderings. It needs Pillow. The company owner holds the original PNG files.
+- `node _tools/share.js` makes the 1200x630 share pictures and the 180x180 icon. It needs Playwright. Run it after changing a `share` text.
+- Every product picture is a design rendering and must keep its visible caption at every screen width.
+- `assets/logo/arcbos-logo-dark.svg` has its letters converted to outlines, so it looks the same without the font installed.
+
+## Fonts
+
+Oswald, Archivo and JetBrains Mono are used under the SIL Open Font License. The licenses are in `assets/fonts/`.

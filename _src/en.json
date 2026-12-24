@@ -9,11 +9,23 @@
     "cta": "Discuss a pilot",
     "menu": "Menu / Close",
     "logo_alt": "ARCBOS home",
-    "footer.note": "SnowBot is in engineering development.",
+    "footer.note": "SnowBot is in engineering development. All product images on this site are design renderings.",
     "footer.links": "Privacy · Terms",
     "footer.company": "{legal_en}",
     "footer.address": "{address_en}",
-    "footer.copyright": "© {year} {legal_en}"
+    "footer.copyright": "© {year} {legal_en}",
+    "caption.still": "Design rendering. The finished machine may look different.",
+    "caption.clearing": "Design rendering of the intended operation. This is not a photo of a working machine.",
+    "share.label": "Design rendering",
+    "diagram.in.1": "Position",
+    "diagram.in.2": "Grip",
+    "diagram.in.3": "Load",
+    "diagram.in.4": "Link",
+    "diagram.question": "How much control is left?",
+    "diagram.out.1": "Continue",
+    "diagram.out.2": "Slow down",
+    "diagram.out.3": "Change the job",
+    "diagram.out.4": "Stop"
   },
   "home": {
     "title": "ARCBOS: Autonomous snow removal for commercial sites",
@@ -63,7 +75,10 @@
     "company.link": "About the company",
     "end.title": "Have a site that must be open by morning?",
     "end.text": "Tell us about the layout, the snowfall and how it is cleared today. We will tell you whether it could suit a future pilot.",
-    "end.button": "Discuss a pilot"
+    "end.button": "Discuss a pilot",
+    "hero.alt": "Rendering of SnowBot, a dark tracked snow-clearing robot with a front auger and lights on, parked on snow at dusk",
+    "stop.caption": "Research concept, not test data.",
+    "share": "Autonomous snow removal, engineered to know its limits."
   },
   "snowbot": {
     "title": "SnowBot: an electric snow-clearing robot in development",
@@ -110,7 +125,10 @@
     "nospec.title": "Why there is no spec sheet here",
     "nospec.text": "Runtime, clearing rate and temperature limits only mean something once they are measured on the real machine. Until then we leave them out. If your site has a hard requirement, tell us what it is.",
     "end.title": "Think your site could be a good test?",
-    "end.button": "Discuss a pilot"
+    "end.button": "Discuss a pilot",
+    "hero.alt": "Rendering of SnowBot from the front left, showing the auger housing, discharge chute and rubber tracks",
+    "job.2.alt": "Rendering of SnowBot clearing snow at night beside an industrial building",
+    "share": "SnowBot: an electric snow-clearing robot in development"
   },
   "technology": {
     "title": "Technology: teaching a machine when to stop | ARCBOS",
@@ -143,7 +161,9 @@
     "end.title": "Work on a related problem?",
     "end.text": "We are glad to hear from researchers, component suppliers and people who run winter operations.",
     "end.button": "Discuss a pilot",
-    "end.link": "Other contacts"
+    "end.link": "Other contacts",
+    "aci.caption": "Research concept, not test data.",
+    "share": "A route is easy to draw. Judgment is harder."
   },
   "pilot": {
     "title": "Pilots: is your site a good fit for SnowBot? | ARCBOS",
@@ -192,7 +212,8 @@
     "question.4": "We are a snow contractor. Can we take part?",
     "answer.4": "Yes. If you serve a site that could suit a pilot, write to us together with the site owner or tell us how you work with them.",
     "end.title": "Tell us about your site",
-    "end.button": "Discuss a pilot"
+    "end.button": "Discuss a pilot",
+    "share": "Plan a pilot with us, starting with your site."
   },
   "company": {
     "title": "Company: who we are and how we work | ARCBOS",
@@ -224,7 +245,8 @@
     "address.text": "{legal_en}, {address_en}",
     "end.title": "Want to get in touch?",
     "end.link": "All contacts",
-    "end.button": "Discuss a pilot"
+    "end.button": "Discuss a pilot",
+    "share": "We are starting with the hardest job."
   },
   "contact": {
     "title": "Contact ARCBOS and discuss a SnowBot pilot",
@@ -250,7 +272,8 @@
     "other.3": "Investor contact. Subject: Investor contact",
     "other.4": "Media. Subject: Media",
     "other.5": "Careers. We are not listing open positions here. If you build outdoor robots and want to talk, write to us. Subject: Careers",
-    "details": "{legal_en}, {address_en}"
+    "details": "{legal_en}, {address_en}",
+    "share": "Tell us about your site."
   },
   "privacy": {
     "title": "Privacy | ARCBOS",
@@ -270,7 +293,8 @@
     "6.title": "Your choices",
     "6.text": "Write to info@arcbos.com to see, correct or delete the information you sent us.",
     "7.title": "Changes",
-    "7.text": "If we add a form or any measurement tool, we will update this page first."
+    "7.text": "If we add a form or any measurement tool, we will update this page first.",
+    "share": "Privacy"
   },
   "terms": {
     "title": "Terms of use | ARCBOS",
@@ -288,7 +312,8 @@
     "5.title": "Our responsibility",
     "5.text": "We try to keep this site accurate, and correct mistakes when we find them. The site is provided as it is, to the extent the law allows.",
     "6.title": "Contact",
-    "6.text": "Questions about these terms: info@arcbos.com"
+    "6.text": "Questions about these terms: info@arcbos.com",
+    "share": "Terms of use"
   },
   "notfound": {
     "title": "Page not found | ARCBOS",

@@ -8,22 +8,30 @@
 <link rel="canonical" href="https://arcbos.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ARCBOS">
+<meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://arcbos.com/">
 <meta property="og:title" content="ARCBOS: Autonomous snow removal for commercial sites">
 <meta property="og:description" content="ARCBOS is developing SnowBot, a fully electric tracked robot for clearing snow at commercial sites. We are planning the first pilots now.">
+<meta property="og:image" content="https://arcbos.com/assets/og/home-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Autonomous snow removal, engineered to know its limits.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D0F11">
 <link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/logo/icon-180.png">
 <link rel="preload" href="/assets/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/archivo-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/oswald-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script>document.documentElement.className="js"</script>
 <script src="/assets/js/menu.js" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "ARCBOS", "url": "https://arcbos.com/", "email": "info@arcbos.com", "legalName": "Shanghai ARCBOS Systems Ltd"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "ARCBOS", "url": "https://arcbos.com/", "logo": "https://arcbos.com/assets/logo/icon-180.png", "email": "info@arcbos.com", "legalName": "Shanghai ARCBOS Systems Ltd"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="ARCBOS home">ARCBOS</a>
+    <a class="brand" href="/"><img src="/assets/logo/arcbos-logo-dark.svg" width="323" height="96" alt="ARCBOS home"></a>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" data-open="Menu" data-close="Close">Menu</button>
     <nav id="menu" class="menu">
       <a class="btn menu-cta" href="/contact/#pilot">Discuss a pilot</a>
@@ -33,11 +41,17 @@
   </div>
 </header>
 <main id="main" tabindex="-1">
-<section class="hero"><div class="wrap">
+<section class="hero dark"><div class="wrap hero-grid">
+  <div>
   <p class="label">SnowBot · In engineering development</p>
   <h1>Autonomous snow removal, engineered to know its limits.</h1>
   <p class="intro">ARCBOS is developing SnowBot, a fully electric tracked robot for clearing snow at commercial sites. The machine is still being engineered. We are talking now with site owners and snow contractors who want to help plan the first pilots.</p>
   <p class="actions"><a class="btn" href="/contact/#pilot">Discuss a pilot</a> <a class="more" href="/snowbot/#job">See how SnowBot is meant to work</a></p>
+  </div>
+  <figure>
+    <picture><source type="image/avif" srcset="/assets/img/snowbot-lights-640.avif 640w, /assets/img/snowbot-lights-960.avif 960w, /assets/img/snowbot-lights-1280.avif 1280w, /assets/img/snowbot-lights-1672.avif 1672w" sizes="(min-width:1200px) 58vw, 100vw"><source type="image/webp" srcset="/assets/img/snowbot-lights-640.webp 640w, /assets/img/snowbot-lights-960.webp 960w, /assets/img/snowbot-lights-1280.webp 1280w, /assets/img/snowbot-lights-1672.webp 1672w" sizes="(min-width:1200px) 58vw, 100vw"><img src="/assets/img/snowbot-lights-1280.jpg" srcset="/assets/img/snowbot-lights-640.jpg 640w, /assets/img/snowbot-lights-960.jpg 960w, /assets/img/snowbot-lights-1280.jpg 1280w, /assets/img/snowbot-lights-1672.jpg 1672w" sizes="(min-width:1200px) 58vw, 100vw" width="1672" height="941" alt="Rendering of SnowBot, a dark tracked snow-clearing robot with a front auger and lights on, parked on snow at dusk" fetchpriority="high"></picture>
+    <figcaption>Design rendering. The finished machine may look different.</figcaption>
+  </figure>
 </div></section>
 <section><div class="wrap">
   <h2>The site has to be open before the first shift.</h2>
@@ -50,28 +64,32 @@
   <ol class="cards"><li class="card"><h3>Before the snow</h3><p>Map the site. Mark the areas to clear, the areas to stay out of and the places where snow can be thrown.</p></li><li class="card"><h3>During the snow</h3><p>SnowBot is designed to clear one area at a time on its own, and to slow down or stop when it meets a person, a vehicle or a load it cannot handle.</p></li><li class="card"><h3>After the snow</h3><p>The site gets a record of the areas covered, the route taken and anything that needs a person to look at it.</p></li></ol>
   <p class="note">We have not yet proven this on a finished machine in real snow.</p>
 </div></section>
-<section><div class="wrap">
+<section class="dark"><div class="wrap">
   <h2>The hard part is knowing when not to continue.</h2>
   <p class="intro">Planning a route across an empty lot is manageable on a clear day. Snow hides the lines, tracks slip, the auger loads up and the network drops. Our research puts these together and asks one question: how much control does the machine still have? We call it Autonomy Capability Integrity, or ACI. It is research in progress and we have no performance results to publish yet.</p>
+  <figure class="diagram">
+    <svg class="aci wide" viewBox="0 0 720 244" role="img" aria-labelledby="aci-wide-t aci-wide-d"><title id="aci-wide-t">How much control is left?</title><desc id="aci-wide-d">Position, Grip, Load, Link → How much control is left? → Continue, Slow down, Change the job, Stop</desc><path class="wire" d="M130 32C190 32 190 122 250 122"/><circle class="dot" cx="130" cy="32" r="3"/><path class="wire" d="M130 92C190 92 190 122 250 122"/><circle class="dot" cx="130" cy="92" r="3"/><path class="wire" d="M130 152C190 152 190 122 250 122"/><circle class="dot" cx="130" cy="152" r="3"/><path class="wire" d="M130 212C190 212 190 122 250 122"/><circle class="dot" cx="130" cy="212" r="3"/><path class="wire" d="M470 122C530 122 530 32 572 32"/><path class="arrow" d="M572 27l8 5l-8 5z"/><path class="wire" d="M470 122C530 122 530 92 572 92"/><path class="arrow" d="M572 87l8 5l-8 5z"/><path class="wire" d="M470 122C530 122 530 152 572 152"/><path class="arrow" d="M572 147l8 5l-8 5z"/><path class="wire" d="M470 122C530 122 530 212 572 212"/><path class="arrow" d="M572 207l8 5l-8 5z"/><text x="67" y="38" text-anchor="middle">Position</text><text x="67" y="98" text-anchor="middle">Grip</text><text x="67" y="158" text-anchor="middle">Load</text><text x="67" y="218" text-anchor="middle">Link</text><text x="648" y="38" text-anchor="middle">Continue</text><text x="648" y="98" text-anchor="middle">Slow down</text><text x="648" y="158" text-anchor="middle">Change the job</text><text x="648" y="218" text-anchor="middle">Stop</text><rect class="core" x="250" y="72" width="220" height="100" rx="4"/><text class="big" x="360" y="116" text-anchor="middle">How much control</text><text class="big" x="360" y="143" text-anchor="middle">is left?</text></svg><svg class="aci tall" viewBox="0 0 320 408" role="img" aria-labelledby="aci-tall-t aci-tall-d"><title id="aci-tall-t">How much control is left?</title><desc id="aci-tall-d">Position, Grip, Load, Link → How much control is left? → Continue, Slow down, Change the job, Stop</desc><path class="wire" d="M160 26V164"/><path class="wire" d="M150 26H170"/><path class="wire" d="M150 84H170"/><path class="wire" d="M160 264V382"/><path class="wire" d="M150 324H170"/><path class="wire" d="M150 382H170"/><text x="79" y="32" text-anchor="middle">Position</text><text x="241" y="32" text-anchor="middle">Grip</text><text x="79" y="90" text-anchor="middle">Load</text><text x="241" y="90" text-anchor="middle">Link</text><text x="79" y="330" text-anchor="middle">Continue</text><text x="241" y="330" text-anchor="middle">Slow down</text><text x="79" y="388" text-anchor="middle">Change the job</text><text x="241" y="388" text-anchor="middle">Stop</text><path class="arrow" d="M155 156l5 8l5-8z"/><path class="arrow" d="M155 292l5 8l5-8z"/><rect class="core" x="40" y="164" width="240" height="100" rx="4"/><text class="big" x="160" y="208" text-anchor="middle">How much control</text><text class="big" x="160" y="235" text-anchor="middle">is left?</text></svg>
+    <figcaption>Research concept, not test data.</figcaption>
+  </figure>
   <p class="actions"><a class="more" href="/technology/">Read about the technology</a></p>
 </div></section>
-<section class="tint"><div class="wrap">
+<section><div class="wrap">
   <h2>Where the project stands</h2>
   <ol class="cards progress"><li class="is-alpha"><strong>Alpha.</strong> Principle prototype: complete.</li><li class="is-beta"><strong>Beta.</strong> Six-module architecture and concept design: complete.</li><li class="is-gamma"><strong>Gamma.</strong> Engineering of the commercial machine: in progress.</li><li class="is-next"><strong>Next.</strong> Build the complete machine, test it under controlled conditions, then test it in real snow.</li></ol>
   <p class="note">Performance figures will wait until we have test results. Updated December 2026.</p>
 </div></section>
-<section><div class="wrap">
+<section class="tint"><div class="wrap">
   <h2>The sites we want to talk to first</h2>
   <p class="intro">We are starting with private commercial property, where the area can be mapped and access can be managed. Public roads are outside the current scope.</p>
   <ul class="cards"><li class="card"><h3>Industrial campuses</h3><p>Internal roads, parking and building access.</p></li><li class="card"><h3>Logistics and warehouses</h3><p>Loading areas, yard lanes and staff entrances.</p></li><li class="card"><h3>Large commercial facilities</h3><p>Parking lots and entrances that are cleared the same way after every storm.</p></li></ul>
   <p class="actions"><a class="more" href="/pilot/">How a pilot would work</a></p>
 </div></section>
-<section class="tint"><div class="wrap">
+<section><div class="wrap">
   <h2>Who is building it</h2>
   <p class="intro">ARCBOS brings together North American customer needs, Chinese manufacturing and robotics research. We lead product definition, core engineering and vehicle integration, and buy proven components from suppliers who make them well.</p>
   <p class="actions"><a class="more" href="/company/">About the company</a></p>
 </div></section>
-<section class="end"><div class="wrap">
+<section class="end dark"><div class="wrap">
   <h2>Have a site that must be open by morning?</h2>
   <p class="intro">Tell us about the layout, the snowfall and how it is cleared today. We will tell you whether it could suit a future pilot.</p>
   <p class="actions"><a class="btn" href="/contact/#pilot">Discuss a pilot</a></p>
@@ -79,7 +97,8 @@
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <p>SnowBot is in engineering development.</p>
+    <img src="/assets/logo/arcbos-logo-dark.svg" width="323" height="96" alt="" loading="lazy">
+    <p>SnowBot is in engineering development. All product images on this site are design renderings.</p>
     <p><strong>Shanghai ARCBOS Systems Ltd</strong><br>7F, No. 348 Gongyuan Road, Qingpu District, Shanghai, China</p>
     <div class="footer-bottom">
       <span>© 2026 Shanghai ARCBOS Systems Ltd</span>

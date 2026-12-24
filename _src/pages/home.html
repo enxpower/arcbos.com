@@ -1,8 +1,14 @@
-<section class="hero"><div class="wrap">
+<section class="hero dark"><div class="wrap hero-grid">
+  <div>
   <p class="label">{{hero.label}}</p>
   <h1>{{hero.title}}</h1>
   <p class="intro">{{hero.text}}</p>
   <p class="actions"><a class="btn" href="{{u:/contact/}}#pilot">{{hero.button}}</a> <a class="more" href="{{u:/snowbot/}}#job">{{hero.link}}</a></p>
+  </div>
+  <figure>
+    {{picture:lights|hero.alt|first|(min-width:1200px) 58vw, 100vw}}
+    <figcaption>{{c:caption.still}}</figcaption>
+  </figure>
 </div></section>
 <section><div class="wrap">
   <h2>{{night.title}}</h2>
@@ -15,28 +21,32 @@
   <ol class="cards">{{cards:job,3}}</ol>
   <p class="note">{{job.note}}</p>
 </div></section>
-<section><div class="wrap">
+<section class="dark"><div class="wrap">
   <h2>{{stop.title}}</h2>
   <p class="intro">{{stop.text}}</p>
+  <figure class="diagram">
+    {{aci:plain}}
+    <figcaption>{{stop.caption}}</figcaption>
+  </figure>
   <p class="actions"><a class="more" href="{{u:/technology/}}">{{stop.link}}</a></p>
 </div></section>
-<section class="tint"><div class="wrap">
+<section><div class="wrap">
   <h2>{{status.title}}</h2>
   <ol class="cards progress">{{leads:status,alpha,beta,gamma,next}}</ol>
   <p class="note">{{status.note}}</p>
 </div></section>
-<section><div class="wrap">
+<section class="tint"><div class="wrap">
   <h2>{{sites.title}}</h2>
   <p class="intro">{{sites.text}}</p>
   <ul class="cards">{{cards:sites,3}}</ul>
   <p class="actions"><a class="more" href="{{u:/pilot/}}">{{sites.link}}</a></p>
 </div></section>
-<section class="tint"><div class="wrap">
+<section><div class="wrap">
   <h2>{{company.title}}</h2>
   <p class="intro">{{company.text}}</p>
   <p class="actions"><a class="more" href="{{u:/company/}}">{{company.link}}</a></p>
 </div></section>
-<section class="end"><div class="wrap">
+<section class="end dark"><div class="wrap">
   <h2>{{end.title}}</h2>
   <p class="intro">{{end.text}}</p>
   <p class="actions"><a class="btn" href="{{u:/contact/}}#pilot">{{end.button}}</a></p>

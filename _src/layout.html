@@ -8,12 +8,20 @@
 <link rel="canonical" href="%%CANONICAL%%">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ARCBOS">
+<meta property="og:locale" content="%%LOCALE%%">
 <meta property="og:url" content="%%CANONICAL%%">
 <meta property="og:title" content="{{attr:title}}">
 <meta property="og:description" content="{{attr:description}}">
+<meta property="og:image" content="%%BASE%%/assets/og/%%PAGE%%-%%CODE%%.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{attr:share}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D0F11">
 <link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/logo/icon-180.png">
 <link rel="preload" href="/assets/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/archivo-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/oswald-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script>document.documentElement.className="js"</script>
 <script src="/assets/js/menu.js" defer></script>
@@ -22,7 +30,7 @@
 <a class="skip" href="#main">{{c:skip}}</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="{{u:/}}" aria-label="{{c:logo_alt}}">ARCBOS</a>
+    <a class="brand" href="{{u:/}}"><img src="/assets/logo/arcbos-logo-dark.svg" width="323" height="96" alt="{{c:logo_alt}}"></a>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" data-open="%%MENU_OPEN%%" data-close="%%MENU_CLOSE%%">%%MENU_OPEN%%</button>
     <nav id="menu" class="menu">
       <a class="btn menu-cta" href="{{u:/contact/}}#pilot">{{c:cta}}</a>
@@ -36,6 +44,7 @@
 </main>
 <footer class="site-footer">
   <div class="wrap">
+    <img src="/assets/logo/arcbos-logo-dark.svg" width="323" height="96" alt="" loading="lazy">
     <p>{{c:footer.note}}</p>
     <p><strong>{{c:footer.company}}</strong><br>{{c:footer.address}}</p>
     <div class="footer-bottom">

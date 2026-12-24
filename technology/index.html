@@ -8,12 +8,20 @@
 <link rel="canonical" href="https://arcbos.com/technology/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ARCBOS">
+<meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://arcbos.com/technology/">
 <meta property="og:title" content="Technology: teaching a machine when to stop | ARCBOS">
 <meta property="og:description" content="Why autonomous snow removal is hard, what Autonomy Capability Integrity (ACI) means, and how ARCBOS plans to test it. Research in progress.">
+<meta property="og:image" content="https://arcbos.com/assets/og/technology-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A route is easy to draw. Judgment is harder.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D0F11">
 <link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/logo/icon-180.png">
 <link rel="preload" href="/assets/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/archivo-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/oswald-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script>document.documentElement.className="js"</script>
 <script src="/assets/js/menu.js" defer></script>
@@ -22,7 +30,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="ARCBOS home">ARCBOS</a>
+    <a class="brand" href="/"><img src="/assets/logo/arcbos-logo-dark.svg" width="323" height="96" alt="ARCBOS home"></a>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" data-open="Menu" data-close="Close">Menu</button>
     <nav id="menu" class="menu">
       <a class="btn menu-cta" href="/contact/#pilot">Discuss a pilot</a>
@@ -32,7 +40,7 @@
   </div>
 </header>
 <main id="main" tabindex="-1">
-<section class="hero"><div class="wrap">
+<section class="hero dark"><div class="wrap">
   <p class="label">Research in progress</p>
   <h1>A route is easy to draw. Judgment is harder.</h1>
   <p class="intro">A snow machine that works alone has to notice when conditions have moved past what it can handle. That is the problem we spend the most time on.</p>
@@ -41,13 +49,19 @@
   <h2>What snow does to a robot</h2>
   <ul class="cards two"><li class="card"><h3>It hides the ground</h3><p>Lane lines and curbs disappear. Snow piles change the shape of a site overnight, so yesterday's map no longer matches.</p></li><li class="card"><h3>It takes away grip</h3><p>Tracks slip on packed snow and ice. Distance measured from the tracks can be wrong just when it matters.</p></li><li class="card"><h3>It pushes back</h3><p>Dry powder and wet slush load the auger very differently. Drive and clearing effort have to be balanced second by second.</p></li><li class="card"><h3>It gets in the way of signals</h3><p>Sensors get covered and networks drop. The machine cannot depend on someone far away to keep it safe.</p></li></ul>
 </div></section>
-<section class="tint"><div class="wrap split">
+<section class="dark"><div class="wrap split">
   <h2>Autonomy Capability Integrity</h2>
   <div class="prose">
     <p>Each of these problems is usually handled by itself. Our research looks at them together, because on a real site they arrive together.</p>
     <p>The idea is to turn position confidence, track grip, snow load and communications into one running estimate of how much control the machine has left. That estimate then sets what it is allowed to do next: continue, slow down, change the job or stop.</p>
     <p class="note">ACI is a working name for our research. It is not a standard or a finished product feature, and we have no performance results to publish yet.</p>
   </div>
+</div>
+<div class="wrap">
+  <figure class="diagram">
+    <svg class="aci wide" viewBox="0 0 720 244" role="img" aria-labelledby="aci-wide-t aci-wide-d"><title id="aci-wide-t">How much control is left?</title><desc id="aci-wide-d">Position, Grip, Load, Link → How much control is left? → Continue, Slow down, Change the job, Stop</desc><path class="wire" d="M130 32C190 32 190 122 250 122"/><circle class="dot" cx="130" cy="32" r="3"/><path class="wire" d="M130 92C190 92 190 122 250 122"/><circle class="dot" cx="130" cy="92" r="3"/><path class="wire" d="M130 152C190 152 190 122 250 122"/><circle class="dot" cx="130" cy="152" r="3"/><path class="wire" d="M130 212C190 212 190 122 250 122"/><circle class="dot" cx="130" cy="212" r="3"/><path class="wire" d="M470 122C530 122 530 32 572 32"/><path class="arrow" d="M572 27l8 5l-8 5z"/><path class="wire" d="M470 122C530 122 530 92 572 92"/><path class="arrow" d="M572 87l8 5l-8 5z"/><path class="wire" d="M470 122C530 122 530 152 572 152"/><path class="arrow" d="M572 147l8 5l-8 5z"/><path class="wire" d="M470 122C530 122 530 212 572 212"/><path class="arrow" d="M572 207l8 5l-8 5z"/><rect class="node" x="4" y="10" width="126" height="44" rx="4"/><text x="67" y="38" text-anchor="middle">Position</text><rect class="node" x="4" y="70" width="126" height="44" rx="4"/><text x="67" y="98" text-anchor="middle">Grip</text><rect class="node" x="4" y="130" width="126" height="44" rx="4"/><text x="67" y="158" text-anchor="middle">Load</text><rect class="node" x="4" y="190" width="126" height="44" rx="4"/><text x="67" y="218" text-anchor="middle">Link</text><rect class="node" x="580" y="10" width="136" height="44" rx="4"/><text x="648" y="38" text-anchor="middle">Continue</text><rect class="node" x="580" y="70" width="136" height="44" rx="4"/><text x="648" y="98" text-anchor="middle">Slow down</text><rect class="node" x="580" y="130" width="136" height="44" rx="4"/><text x="648" y="158" text-anchor="middle">Change the job</text><rect class="node" x="580" y="190" width="136" height="44" rx="4"/><text x="648" y="218" text-anchor="middle">Stop</text><rect class="core" x="250" y="72" width="220" height="100" rx="4"/><text class="big" x="360" y="116" text-anchor="middle">How much control</text><text class="big" x="360" y="143" text-anchor="middle">is left?</text></svg><svg class="aci tall" viewBox="0 0 320 408" role="img" aria-labelledby="aci-tall-t aci-tall-d"><title id="aci-tall-t">How much control is left?</title><desc id="aci-tall-d">Position, Grip, Load, Link → How much control is left? → Continue, Slow down, Change the job, Stop</desc><path class="wire" d="M160 26V164"/><path class="wire" d="M150 26H170"/><path class="wire" d="M150 84H170"/><path class="wire" d="M160 264V382"/><path class="wire" d="M150 324H170"/><path class="wire" d="M150 382H170"/><rect class="node" x="4" y="4" width="150" height="44" rx="4"/><text x="79" y="32" text-anchor="middle">Position</text><rect class="node" x="166" y="4" width="150" height="44" rx="4"/><text x="241" y="32" text-anchor="middle">Grip</text><rect class="node" x="4" y="62" width="150" height="44" rx="4"/><text x="79" y="90" text-anchor="middle">Load</text><rect class="node" x="166" y="62" width="150" height="44" rx="4"/><text x="241" y="90" text-anchor="middle">Link</text><rect class="node" x="4" y="302" width="150" height="44" rx="4"/><text x="79" y="330" text-anchor="middle">Continue</text><rect class="node" x="166" y="302" width="150" height="44" rx="4"/><text x="241" y="330" text-anchor="middle">Slow down</text><rect class="node" x="4" y="360" width="150" height="44" rx="4"/><text x="79" y="388" text-anchor="middle">Change the job</text><rect class="node" x="166" y="360" width="150" height="44" rx="4"/><text x="241" y="388" text-anchor="middle">Stop</text><path class="arrow" d="M155 156l5 8l5-8z"/><path class="arrow" d="M155 292l5 8l5-8z"/><rect class="core" x="40" y="164" width="240" height="100" rx="4"/><text class="big" x="160" y="208" text-anchor="middle">How much control</text><text class="big" x="160" y="235" text-anchor="middle">is left?</text></svg>
+    <figcaption>Research concept, not test data.</figcaption>
+  </figure>
 </div></section>
 <section><div class="wrap split">
   <h2>How we plan to check it</h2>
@@ -61,7 +75,7 @@
   <h2>What we build and what we buy</h2>
   <div class="prose"><p>ARCBOS leads product definition, core engineering, system integration and quality requirements. Motors, sensors, batteries and other mature components come from established suppliers.</p></div>
 </div></section>
-<section class="end"><div class="wrap">
+<section class="end dark"><div class="wrap">
   <h2>Work on a related problem?</h2>
   <p class="intro">We are glad to hear from researchers, component suppliers and people who run winter operations.</p>
   <p class="actions"><a class="btn" href="/contact/#pilot">Discuss a pilot</a> <a class="more" href="/contact/#other">Other contacts</a></p>
@@ -69,7 +83,8 @@
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <p>SnowBot is in engineering development.</p>
+    <img src="/assets/logo/arcbos-logo-dark.svg" width="323" height="96" alt="" loading="lazy">
+    <p>SnowBot is in engineering development. All product images on this site are design renderings.</p>
     <p><strong>Shanghai ARCBOS Systems Ltd</strong><br>7F, No. 348 Gongyuan Road, Qingpu District, Shanghai, China</p>
     <div class="footer-bottom">
       <span>© 2026 Shanghai ARCBOS Systems Ltd</span>
