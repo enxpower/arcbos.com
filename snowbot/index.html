@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SnowBot: an electric snow-clearing robot in development</title>
+<meta name="description" content="What SnowBot is, how it is designed to clear a commercial site, how safety is handled on the machine, and what is still in development.">
+<link rel="canonical" href="https://arcbos.com/snowbot/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ARCBOS">
+<meta property="og:url" content="https://arcbos.com/snowbot/">
+<meta property="og:title" content="SnowBot: an electric snow-clearing robot in development">
+<meta property="og:description" content="What SnowBot is, how it is designed to clear a commercial site, how safety is handled on the machine, and what is still in development.">
+<link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/archivo-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>document.documentElement.className="js"</script>
+<script src="/assets/js/menu.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="ARCBOS home">ARCBOS</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" data-open="Menu" data-close="Close">Menu</button>
+    <nav id="menu" class="menu">
+      <a class="btn menu-cta" href="/contact/#pilot">Discuss a pilot</a>
+      <ul><li><a href="/snowbot/" aria-current="page">SnowBot</a></li><li><a href="/technology/">Technology</a></li><li><a href="/pilot/">Pilots</a></li><li><a href="/company/">Company</a></li><li><a href="/contact/">Contact</a></li></ul>
+      <a class="btn header-cta" href="/contact/#pilot">Discuss a pilot</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<section class="hero"><div class="wrap">
+  <p class="label">In engineering development</p>
+  <h1>A snow machine designed around working on its own</h1>
+  <p class="intro">SnowBot is being developed as a fully electric tracked robot for commercial snow removal. The chassis, snow-clearing unit, power, controls and sensing are being designed together as one machine, instead of adding navigation to an existing snowblower.</p>
+</div></section>
+<section><div class="wrap">
+  <h2>We did not reinvent the auger</h2>
+  <p class="intro">Augers, impellers, tracks and drivetrains have been proven over decades by companies that know them well. We build on that work. Our own effort goes into making these parts work together safely without a driver on board.</p>
+</div></section>
+<section class="tint"><div class="wrap">
+  <h2>Six modules, one machine</h2>
+  <ol class="cards numbered"><li class="is-1"><strong>Chassis and drive.</strong> Tracks, transmission and the frame that carries the load.</li><li class="is-2"><strong>Snow clearing.</strong> Auger, impeller and the chute that directs the snow.</li><li class="is-3"><strong>Energy.</strong> Battery, power distribution and cold-weather management.</li><li class="is-4"><strong>Electrical control.</strong> Motor drives, vehicle controller and safety interfaces.</li><li class="is-5"><strong>Sensing and autonomy.</strong> Positioning, mapping, route planning and awareness of surroundings.</li><li class="is-6"><strong>Service.</strong> Charging, maintenance access and on-site support.</li></ol>
+</div></section>
+<section id="job"><div class="wrap">
+  <p class="label">Design target · Still in development</p>
+  <h2>How a snow job is meant to run</h2>
+  <ol class="cards"><li class="card"><h3>Before: agree the plan</h3><p>The site is mapped before winter. The owner and our team mark work areas, no-go areas, fixed obstacles and safe places to throw snow.</p></li><li class="card"><h3>During: clear one area at a time</h3><p>SnowBot is designed to follow the plan by area and priority. If a person or vehicle comes close, if the tracks slip or if the snow is too heavy, it should slow down, change how it is clearing, or stop.</p></li><li class="card"><h3>After: hand over the record</h3><p>The site receives a record of the area covered, the route and any event that needs follow-up.</p></li></ol>
+</div></section>
+<section class="tint"><div class="wrap">
+  <h2>Safety rules live on the machine</h2>
+  <p class="intro">These are the principles we are designing to. Each one has to be tested on the real machine before we rely on it.</p>
+  <ul class="cards two"><li class="card"><h3>The machine has the last word on safety.</h3><p>A remote instruction cannot override the safety rules on board. This holds with or without a network connection.</p></li><li class="card"><h3>People can step in.</h3><p>The design includes emergency stops on the body and a remote control for manual operation.</p></li><li class="card"><h3>Less certainty means less speed.</h3><p>When the machine is less sure where it is or how it is gripping, it is meant to do less, up to and including stopping.</p></li><li class="card"><h3>Early work is supervised.</h3><p>In first trials and pilots, trained people will stay on site with the machine while it works.</p></li></ul>
+</div></section>
+<section><div class="wrap">
+  <h2>What is done and what is not</h2>
+  <table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Item</th><th role="columnheader" scope="col">Status</th></tr></thead><tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="row">Principle prototype</th><td role="cell">Complete</td></tr><tr role="row"><th role="rowheader" scope="row">Six-module architecture and concept design</th><td role="cell">Complete</td></tr><tr role="row"><th role="rowheader" scope="row">Mechanical, electrical, control and navigation engineering</th><td role="cell">In progress</td></tr><tr role="row"><th role="rowheader" scope="row">Complete machine, controlled tests and real-snow tests</th><td role="cell">Next</td></tr><tr role="row"><th role="rowheader" scope="row">Clearing a mapped area on its own, with a job record</th><td role="cell">Design target</td></tr><tr role="row"><th role="rowheader" scope="row">Several machines working together, remote supervision, automatic charging</th><td role="cell">Later</td></tr></tbody></table>
+  <p class="note">One machine that does its job reliably comes first. Fleets come after that. Updated December 2026.</p>
+</div></section>
+<section class="tint"><div class="wrap">
+  <h2>Why there is no spec sheet here</h2>
+  <p class="intro">Runtime, clearing rate and temperature limits only mean something once they are measured on the real machine. Until then we leave them out. If your site has a hard requirement, tell us what it is.</p>
+</div></section>
+<section class="end"><div class="wrap">
+  <h2>Think your site could be a good test?</h2>
+  <p class="actions"><a class="btn" href="/contact/#pilot">Discuss a pilot</a></p>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>SnowBot is in engineering development.</p>
+    <p><strong>Shanghai ARCBOS Systems Ltd</strong><br>7F, No. 348 Gongyuan Road, Qingpu District, Shanghai, China</p>
+    <div class="footer-bottom">
+      <span>© 2026 Shanghai ARCBOS Systems Ltd</span>
+      <span class="footer-links"><a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

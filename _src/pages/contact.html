@@ -1,0 +1,20 @@
+<section class="hero"><div class="wrap">
+  <h1>{{hero.title}}</h1>
+  <p class="intro">{{hero.text}}</p>
+</div></section>
+<section><div class="wrap contact">
+  <div id="pilot">
+    <h2>{{pilot.title}}</h2>
+    <p>{{pilot.intro}}</p>
+    <ul class="bullets">{{list:pilot.q,7}}</ul>
+    <p class="actions"><a class="btn" href="{{mailto}}">{{pilot.button}}</a></p>
+    <p>{{pilot.fallback}}</p>
+    <p class="note">{{pilot.note}}</p>
+  </div>
+  <div id="other">
+    <h2>{{other.title}}</h2>
+    <p>{{other.intro}}</p>
+    <ul class="rows">{{contacts:5}}</ul>
+    <p class="note">{{details}}</p>
+  </div>
+</div></section>

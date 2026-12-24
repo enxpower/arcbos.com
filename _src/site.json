@@ -1,0 +1,30 @@
+{
+  "base_url": "https://arcbos.com",
+  "languages": [
+    "en"
+  ],
+  "legal_en": "Shanghai ARCBOS Systems Ltd",
+  "legal_zh": "上海阿克博斯技术有限公司",
+  "address_en": "7F, No. 348 Gongyuan Road, Qingpu District, Shanghai, China",
+  "address_zh": "上海市青浦区公园路 348 号 7 层",
+  "address_us": "",
+  "email": "info@arcbos.com",
+  "phone": "",
+  "linkedin": "",
+  "status_date_en": "December 2026",
+  "status_date_zh": "2026 年 12 月",
+  "year": "2026",
+  "pilot_mailto_en": "mailto:info@arcbos.com?subject=SnowBot%20pilot%20inquiry&body=Site%20type%20%28industrial%20campus%20/%20logistics%20or%20warehouse%20/%20commercial%20facility%20/%20other%29%3A%0D%0ALocation%20%28city%2C%20state%20or%20province%2C%20country%29%3A%0D%0AApproximate%20area%20to%20clear%3A%0D%0ATypical%20snowfall%20and%20number%20of%20snow%20events%20per%20season%3A%0D%0AWhen%20the%20site%20must%20be%20open%20again%3A%0D%0AWho%20clears%20it%20today%20%28in-house%20/%20contractor%29%3A%0D%0APreferred%20timing%20for%20a%20first%20conversation%3A%0D%0A%0D%0AName%20and%20company%3A%0D%0APhone%20%28optional%29%3A",
+  "redirects": {
+    "/platforms/": "/technology/",
+    "/products/": "/snowbot/",
+    "/products/snowbot.html": "/snowbot/",
+    "/products/mowbot.html": "/company/#future",
+    "/products/patrolbot.html": "/company/#future",
+    "/products/inspectbot.html": "/company/#future",
+    "/systems/": "/technology/",
+    "/industries/": "/pilot/",
+    "/resources/": "/pilot/",
+    "/store/": "/"
+  }
+}

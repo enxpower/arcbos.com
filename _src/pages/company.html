@@ -1,0 +1,32 @@
+<section class="hero"><div class="wrap">
+  <h1>{{hero.title}}</h1>
+  <p class="intro">{{hero.text}}</p>
+</div></section>
+<section><div class="wrap">
+  <h2>{{company.title}}</h2>
+  <p class="intro">{{company.text}}</p>
+</div></section>
+<section class="tint"><div class="wrap">
+  <h2>{{ways.title}}</h2>
+  <ul class="cards two">{{cards:ways,4}}</ul>
+</div></section>
+<section><div class="wrap">
+  <h2>{{team.title}}</h2>
+  <ul class="cards two">
+    <li class="card"><h3>{{team.founder.name}}</h3><p class="role">{{team.founder.role}}</p><p>{{team.founder.bio}}</p></li>
+    <li class="card"><h3>{{team.cofounder.name}}</h3><p class="role">{{team.cofounder.role}}</p><p>{{team.cofounder.bio}}</p></li>
+  </ul>
+  <p class="intro after">{{team.engineering}}</p>
+</div></section>
+<section class="tint" id="future"><div class="wrap">
+  <h2>{{future.title}}</h2>
+  <p class="intro">{{future.text}}</p>
+</div></section>
+<section><div class="wrap">
+  <h2>{{address.title}}</h2>
+  <p class="intro">{{address.text}}</p>
+</div></section>
+<section class="end"><div class="wrap">
+  <h2>{{end.title}}</h2>
+  <p class="actions"><a class="btn" href="{{u:/contact/}}#pilot">{{end.button}}</a> <a class="more" href="{{u:/contact/}}">{{end.link}}</a></p>
+</div></section>

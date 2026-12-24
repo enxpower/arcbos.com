@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Check the built site. Standard library only. Exits 1 on any failure.
+
+    python3 _tools/check.py                 structure, links, metadata, stale output
+    python3 _tools/check.py --deny FILE     also search for terms, one regex per line
+
+Keep the --deny file outside this repository: the repository is public.
+"""
+import argparse, re, subprocess, sys
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build
+
+ROOT, BASE = build.ROOT, build.SITE["base_url"]
+PLACEHOLDER = re.compile(r"placeholder|\bTODO\b|\bTBD\b|lorem|coming soon|待补|敬请期待|\{\{|%%|\{\w+\}", re.I)
+errors = []
+
+
+class Doc(HTMLParser):
+    def __init__(self, text):
+        super().__init__()
+        self.ids, self.links, self.heads, self.meta = [], [], [], {}
+        self.title = self.canonical = self.refresh = self.lang = ""
+        self.visible, self._in = [], []
+        self.feed(text)
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag not in ("meta", "link", "br", "img"):
+            self._in.append(tag)
+        if tag == "html":
+            self.lang = a.get("lang", "")
+        if "id" in a:
+            self.ids.append(a["id"])
+        if re.fullmatch("h[1-6]", tag):
+            self.heads.append(int(tag[1]))
+        if tag == "link" and a.get("rel") == "canonical":
+            self.canonical = a["href"]
+        elif tag == "meta" and a.get("http-equiv") == "refresh":
+            self.refresh = a["content"].split("url=")[1]
+        elif tag == "meta":
+            self.meta[a.get("name") or a.get("property")] = a.get("content")
+        for k in ("href", "src"):
+            if a.get(k):
+                self.links.append(a[k])
+
+    def handle_endtag(self, tag):
+        if tag in self._in:
+            while self._in.pop() != tag:
+                pass
+
+    def handle_data(self, data):
+        if "title" in self._in:
+            self.title += data
+        elif not {"script", "style"} & set(self._in):
+            self.visible.append(data)
+
+
+def target(url):
+    path = url.lstrip("/")
+    return path + "index.html" if not path or path.endswith("/") else path
+
+
+ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+ap.add_argument("--deny", type=Path)
+args = ap.parse_args()
+
+files = build.outputs()
+for rel, text in files.items():
+    if not (ROOT / rel).is_file() or (ROOT / rel).read_text("utf-8") != text:
+        errors.append(f"{rel}: differs from _src, run _tools/build.py")
+for p in ROOT.rglob("*.html"):
+    rel = p.relative_to(ROOT).as_posix()
+    if not rel.startswith(("_", ".")) and rel not in files:
+        errors.append(f"{rel}: not produced by build.py")
+
+docs = {rel: Doc(text) for rel, text in files.items() if rel.endswith(".html")}
+main = {r: d for r, d in docs.items() if not d.refresh and r != "404.html"}
+for rel, d in docs.items():
+    if len(d.ids) != len(set(d.ids)):
+        errors.append(f"{rel}: duplicate id")
+    for link in d.links + ([d.refresh] if d.refresh else []):
+        u = urlsplit(link)
+        if u.scheme == "mailto":
+            continue
+        if u.scheme and not link.startswith(BASE):
+            errors.append(f"{rel}: third-party address {link}")
+            continue
+        path = target(u.path) if u.path else rel
+        if path not in files and not (ROOT / path).is_file():
+            errors.append(f"{rel}: broken link {link}")
+        elif u.fragment and u.fragment not in docs[path].ids:
+            errors.append(f"{rel}: missing anchor {link}")
+    if PLACEHOLDER.search(files[rel]):
+        errors.append(f"{rel}: placeholder {PLACEHOLDER.search(files[rel])[0]!r}")
+for field in ("title", "canonical", "description"):
+    seen = {}
+    for rel, d in main.items():
+        value = d.meta.get(field) if field == "description" else getattr(d, field)
+        if not value or value in seen:
+            errors.append(f"{rel}: {field} missing or same as {seen.get(value)}")
+        seen[value] = rel
+for rel, d in main.items():
+    if d.heads.count(1) != 1 or any(b - a > 1 for a, b in zip(d.heads, d.heads[1:])):
+        errors.append(f"{rel}: heading order {d.heads}")
+    if target(d.canonical.removeprefix(BASE)) != rel:
+        errors.append(f"{rel}: canonical points to {d.canonical}")
+    if d.lang == "en":
+        if len(d.title) > 60 or len(d.meta["description"]) > 160:
+            errors.append(f"{rel}: title {len(d.title)} or description {len(d.meta['description'])} too long")
+        if re.search("[\u4e00-\u9fff]", files[rel]):
+            errors.append(f"{rel}: Chinese text on an English page")
+locs = re.findall("<loc>(.*?)</loc>", files["sitemap.xml"])
+if sorted(locs) != sorted(d.canonical for d in main.values()):
+    errors.append("sitemap.xml: does not match the main pages")
+
+if args.deny:
+    tracked = subprocess.run(["git", "ls-files", "-co", "--exclude-standard"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\n")
+    texts = {f: (ROOT / f).read_text("utf-8") for f in tracked if f.endswith((".html", ".json", ".svg", ".xml", ".md", ".py", ".css", ".js")) and (ROOT / f).is_file()}
+    for line in filter(None, args.deny.read_text("utf-8").splitlines()):
+        for f, text in texts.items():
+            for m in re.finditer(line, text, re.I):
+                errors.append(f"{f}: denied term {m[0]!r}")
+
+print("\n".join(errors) or f"OK: {len(main)} pages, {len(docs) - len(main) - 1} redirects")
+sys.exit(bool(errors))
