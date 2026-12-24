@@ -37,6 +37,13 @@ Earlier versions of this README said that a build step should live in a new repo
 - No analytics, cookies or third-party requests. If that changes, update the privacy page first.
 - Leave `CNAME` alone.
 
+## Search engines
+
+- `sitemap.xml` is generated. Its dates come from `_src/page-dates.json`, which `build.py` updates only when the main content of a page changes.
+- To prove ownership to Google, Bing or Baidu, put the code they give you in `site_verification` in `_src/site.json`.
+- After a release is live, run `python3 _tools/indexnow.py`. It tells Bing and other IndexNow search engines which addresses to visit. Google does not use IndexNow: it reads the sitemap.
+- `indexnow_key` is public by design. It only shows that the request comes from this site.
+
 ## Preview
 
 ```bash
@@ -50,7 +57,7 @@ Revert the merge commit with `git revert -m 1 <merge commit>`, open a pull reque
 ## Pictures
 
 - `python3 _tools/images.py FOLDER` makes every web size of the product renderings. It needs Pillow. The company owner holds the original PNG files.
-- `node _tools/share.js` makes the 1200x630 share pictures and the 180x180 icon. It needs Playwright. Run it after changing a `share` text.
+- `node _tools/share.js` makes the 1200x630 share pictures and the icons. It needs Playwright. Run it after changing a `share` text.
 - Every product picture is a design rendering and must keep its visible caption at every screen width.
 - `assets/logo/arcbos-logo-dark.svg` has its letters converted to outlines, so it looks the same without the font installed.
 

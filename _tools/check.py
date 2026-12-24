@@ -118,12 +118,18 @@ for rel, d in main.items():
     share = ROOT / d.meta["og:image"].removeprefix(BASE + "/")
     if not share.is_file() or struct.unpack(">II", share.read_bytes()[16:24]) != (1200, 630):
         errors.append(f"{rel}: share picture missing or not 1200x630")
+    data = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', files[rel])[1])
+    kinds = {g["@type"] for g in data["@graph"]}
+    if not {"Organization", "WebSite"} <= kinds or {"Product", "Offer", "Review"} & kinds:
+        errors.append(f"{rel}: structured data has {sorted(kinds)}")
+    if "noindex" in files[rel]:
+        errors.append(f"{rel}: hidden from search")
     if target(d.canonical.removeprefix(BASE)) != rel:
         errors.append(f"{rel}: canonical points to {d.canonical}")
     if d.lang == "en":
         if len(d.title) > 60 or len(d.meta["description"]) > 160:
             errors.append(f"{rel}: title {len(d.title)} or description {len(d.meta['description'])} too long")
-        if re.search("[\u4e00-\u9fff]", re.sub(r'<a [^>]*lang="zh-CN"[^>]*>.*?</a>', "", files[rel])):
+        if re.search("[\u4e00-\u9fff]", re.sub(r'<a [^>]*lang="zh-CN"[^>]*>.*?</a>|<script type="application/ld.*?</script>', "", files[rel])):
             errors.append(f"{rel}: Chinese text on an English page")
 langs = build.SITE["languages"]
 strings = {lang: json.loads((build.SRC / f"{lang}.json").read_text("utf-8")) for lang in langs}
@@ -145,6 +151,9 @@ if "zh" in langs:
 locs = re.findall("<loc>(.*?)</loc>", files["sitemap.xml"])
 if sorted(locs) != sorted(d.canonical for d in main.values()):
     errors.append("sitemap.xml: does not match the main pages")
+
+if "unrecorded" in files["sitemap.xml"]:
+    errors.append("sitemap.xml: a page changed, run _tools/build.py")
 
 if args.deny:
     tracked = subprocess.run(["git", "ls-files", "-co", "--exclude-standard"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\n")

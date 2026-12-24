@@ -4,7 +4,7 @@
     python3 _tools/build.py            write pages into the repository root
     python3 _tools/build.py --out DIR  write them somewhere else
 """
-import argparse, html, json, re
+import argparse, datetime, hashlib, html, json, re
 from pathlib import Path
 from urllib.parse import quote
 
@@ -13,6 +13,8 @@ SRC = ROOT / "_src"
 SITE = json.loads((SRC / "site.json").read_text("utf-8"))
 PAGES = {"home": "/", "snowbot": "/snowbot/", "technology": "/technology/", "pilot": "/pilot/",
          "company": "/company/", "contact": "/contact/", "privacy": "/privacy/", "terms": "/terms/"}
+DATES = SRC / "page-dates.json"  # when each page last changed; written by this script
+PICTURES = {"home": ["lights"], "snowbot": ["still", "clearing"]}
 HTML_LANG = {"en": "en", "zh": "zh-CN"}
 
 
@@ -184,6 +186,34 @@ class Page:
         items.append(f'<li class="language">{self.language_link()}</li>')
         return "".join(items)
 
+    def structured_data(self, url):
+        """Facts for search engines. Only what the page itself shows; no Product, Offer or Review."""
+        base, t, lang = SITE["base_url"], self.text, HTML_LANG[self.lang]
+        organization = {
+            "@type": "Organization", "@id": base + "/#organization", "name": "ARCBOS", "url": base + "/",
+            "legalName": SITE["legal_en"], "alternateName": SITE["legal_zh"], "email": SITE["email"],
+            "logo": base + "/assets/logo/icon-512.png",
+            "address": {"@type": "PostalAddress", "streetAddress": SITE["street"],
+                        "addressLocality": SITE["city"], "addressCountry": "CN"}}
+        website = {"@type": "WebSite", "@id": base + "/#website", "name": "ARCBOS", "url": base + "/",
+                   "inLanguage": [HTML_LANG[x] for x in SITE["languages"]], "publisher": {"@id": base + "/#organization"}}
+        kind = {"company": "AboutPage", "contact": "ContactPage", "pilot": "FAQPage"}.get(self.name, "WebPage")
+        page = {"@type": kind, "@id": url + "#page", "url": url, "name": fill(t["title"]), "description": fill(t["description"]),
+                "inLanguage": lang, "isPartOf": {"@id": base + "/#website"}, "about": {"@id": base + "/#organization"},
+                "primaryImageOfPage": {"@type": "ImageObject", "url": f"{base}/assets/og/{self.name}-{self.lang}.png"}}
+        if self.name == "pilot":
+            page["mainEntity"] = [{"@type": "Question", "name": t[f"question.{i}"],
+                                   "acceptedAnswer": {"@type": "Answer", "text": t[f"answer.{i}"]}} for i in range(1, 5)]
+        graph = [organization, website, page]
+        if self.name != "home":
+            nav = {"snowbot": "nav.1", "technology": "nav.2", "pilot": "nav.3", "company": "nav.4", "contact": "nav.5"}
+            name = self.common[nav[self.name]] if self.name in nav else t["heading"]
+            page["breadcrumb"] = {"@id": url + "#breadcrumb"}
+            graph.append({"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "ARCBOS", "item": base + self.url("/")},
+                {"@type": "ListItem", "position": 2, "name": name, "item": url}]})
+        return {"@context": "https://schema.org", "@graph": graph}
+
     def language_link(self):
         """A link to this same page in the other language."""
         other = "zh" if self.lang == "en" else "en"
@@ -195,13 +225,12 @@ class Page:
         body = self.render((SRC / "pages" / f"{self.name}.html").read_text("utf-8").strip())
         canonical = SITE["base_url"] + self.url(PAGES[self.name])
         extra = alternates(PAGES[self.name], '<link rel="alternate" hreflang="{}" href="{}">\n')
-        if self.name == "home":
-            data = {"@context": "https://schema.org", "@type": "Organization", "name": "ARCBOS",
-                    "url": SITE["base_url"] + "/", "logo": SITE["base_url"] + "/assets/logo/icon-180.png", "email": SITE["email"], "legalName": SITE[f"legal_{self.lang}"]}
-            extra += f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n'
+        extra += f'<script type="application/ld+json">{json.dumps(self.structured_data(canonical), ensure_ascii=False)}</script>\n'
         menu_open, menu_close = self.common["menu"].split(" / ")
         privacy, terms = self.common["footer.links"].split(" · ")
         slots = {"LANGUAGE": self.language_link(), "LANG": HTML_LANG[self.lang], "CANONICAL": canonical, "PAGE": self.name, "CODE": self.lang, "BASE": SITE["base_url"],
+                 "VERIFY": "".join(f'<meta name="{k}" content="{html.escape(v)}">\n' for k, v in SITE["site_verification"].items() if v),
+                 "OTHER_LOCALE": {"en": "zh_CN", "zh": "en_US"}[self.lang],
                  "HEADING_FONT": {"en": "oswald-latin-600-normal", "zh": "noto-serif-sc-700-site"}[self.lang],
                  "LOCALE": {"en": "en_US", "zh": "zh_CN"}[self.lang], "EXTRA": extra, "NAV": self.nav(), "MAIN": body,
                  "MENU_OPEN": menu_open, "MENU_CLOSE": menu_close, "PRIVACY": esc(privacy), "TERMS": esc(terms)}
@@ -232,24 +261,49 @@ def heading_characters():
     return set(re.sub(r"<.*?>|\s|\|", "", found))
 
 
-def outputs():
+def page_dates(pages, today=None):
+    """The day each page last changed, judged by its main content. With today, record changes."""
+    known = json.loads(DATES.read_text("utf-8")) if DATES.is_file() else {}
+    dates = {}
+    for path, text in pages.items():
+        main = re.search(r"<title>.*?</title>|$", text)[0] + re.search(r"<main.*</main>", text, re.S)[0]
+        mark = hashlib.sha256(main.encode()).hexdigest()[:16]
+        old = known.get(path, {})
+        dates[path] = old if old.get("content") == mark else {"content": mark, "changed": today or "unrecorded"}
+    if today:
+        DATES.write_text(json.dumps(dates, indent=2) + "\n", "utf-8")
+    return {path: d["changed"] for path, d in dates.items()}
+
+
+def sitemap(pages, dates):
+    base, out = SITE["base_url"], []
+    for lang in SITE["languages"]:
+        for name in PAGES:
+            path = Page(name, lang).url(PAGES[name])
+            out.append(f"  <url>\n    <loc>{base}{path}</loc>\n    <lastmod>{dates[path]}</lastmod>\n"
+                       + alternates(PAGES[name], '    <xhtml:link rel="alternate" hreflang="{}" href="{}"/>\n')
+                       + "".join(f"    <image:image><image:loc>{base}/assets/img/snowbot-{p}-1280.jpg</image:loc></image:image>\n"
+                                 for p in PICTURES.get(name, []))
+                       + "  </url>\n")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
+            ' xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+            + "".join(out) + "</urlset>\n")
+
+
+def outputs(today=None):
     """Every generated file as {relative path: text}."""
-    files, urls = {}, []
+    files, pages = {}, {}
     for lang in SITE["languages"]:
         for name in PAGES:
             page = Page(name, lang)
             path = page.url(PAGES[name])
-            files[path.lstrip("/") + "index.html"] = page.build()
-            urls.append((SITE["base_url"] + path, PAGES[name]))
+            pages[path] = files[path.lstrip("/") + "index.html"] = page.build()
     for old, new in SITE["redirects"].items():
         files[old.lstrip("/") + ("index.html" if old.endswith("/") else "")] = redirect(new)
     files["404.html"] = Page("notfound", "en").render((SRC / "404.html").read_text("utf-8"))
     files["robots.txt"] = f'User-agent: *\nAllow: /\n\nSitemap: {SITE["base_url"]}/sitemap.xml\n'
-    files["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
-                            + "".join(
-                                "  <url>\n    <loc>" + u + "</loc>\n"
-                                + alternates(path, '    <xhtml:link rel="alternate" hreflang="{}" href="{}"/>\n')
-                                + "  </url>\n" for u, path in urls) + "</urlset>\n")
+    files["sitemap.xml"] = sitemap(pages, page_dates(pages, today))
+    files[SITE["indexnow_key"] + ".txt"] = SITE["indexnow_key"]
     return files
 
 
@@ -257,7 +311,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", type=Path, default=ROOT)
     out = ap.parse_args().out
-    files = outputs()
+    files = outputs(datetime.date.today().isoformat())
     for rel, text in files.items():
         (out / rel).parent.mkdir(parents=True, exist_ok=True)
         (out / rel).write_text(text, "utf-8")
