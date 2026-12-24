@@ -6,7 +6,7 @@
 
 Keep the --deny file outside this repository: the repository is public.
 """
-import argparse, re, struct, subprocess, sys
+import argparse, json, re, struct, subprocess, sys
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -123,8 +123,25 @@ for rel, d in main.items():
     if d.lang == "en":
         if len(d.title) > 60 or len(d.meta["description"]) > 160:
             errors.append(f"{rel}: title {len(d.title)} or description {len(d.meta['description'])} too long")
-        if re.search("[\u4e00-\u9fff]", files[rel]):
+        if re.search("[\u4e00-\u9fff]", re.sub(r'<a [^>]*lang="zh-CN"[^>]*>.*?</a>', "", files[rel])):
             errors.append(f"{rel}: Chinese text on an English page")
+langs = build.SITE["languages"]
+strings = {lang: json.loads((build.SRC / f"{lang}.json").read_text("utf-8")) for lang in langs}
+for lang in langs[1:]:
+    for name in set(strings["en"]) - {"notfound"} | set(strings[lang]):
+        for key in set(strings["en"].get(name, {})) ^ set(strings[lang].get(name, {})):
+            errors.append(f"{lang}.json: {name} / {key} is not in both languages")
+for name, path in build.PAGES.items():
+    links = [build.alternates(path, '<link rel="alternate" hreflang="{}" href="{}">\n')]
+    for lang in langs:
+        rel = target(("" if lang == "en" else "/zh") + path)
+        if links[0] not in files[rel] or files[rel].count('rel="alternate"') != len(langs) + 1:
+            errors.append(f"{rel}: language links are wrong")
+font_text = build.SRC / "zh-heading-characters.txt"
+if "zh" in langs:
+    missing = build.heading_characters() - set(font_text.read_text("utf-8"))
+    if missing:
+        errors.append(f"Chinese heading font lacks {''.join(sorted(missing))}, run _tools/zh_font.py")
 locs = re.findall("<loc>(.*?)</loc>", files["sitemap.xml"])
 if sorted(locs) != sorted(d.canonical for d in main.values()):
     errors.append("sitemap.xml: does not match the main pages")

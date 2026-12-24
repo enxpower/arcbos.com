@@ -1,11 +1,99 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://arcbos.com/</loc></url>
-  <url><loc>https://arcbos.com/snowbot/</loc></url>
-  <url><loc>https://arcbos.com/technology/</loc></url>
-  <url><loc>https://arcbos.com/pilot/</loc></url>
-  <url><loc>https://arcbos.com/company/</loc></url>
-  <url><loc>https://arcbos.com/contact/</loc></url>
-  <url><loc>https://arcbos.com/privacy/</loc></url>
-  <url><loc>https://arcbos.com/terms/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://arcbos.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arcbos.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://arcbos.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arcbos.com/"/>
+  </url>
+  <url>
+    <loc>https://arcbos.com/snowbot/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arcbos.com/snowbot/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://arcbos.com/zh/snowbot/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arcbos.com/snowbot/"/>
+  </url>
+  <url>
+    <loc>https://arcbos.com/technology/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arcbos.com/technology/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://arcbos.com/zh/technology/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arcbos.com/technology/"/>
+  </url>
+  <url>
+    <loc>https://arcbos.com/pilot/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arcbos.com/pilot/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://arcbos.com/zh/pilot/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arcbos.com/pilot/"/>
+  </url>
+  <url>
+    <loc>https://arcbos.com/company/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arcbos.com/company/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://arcbos.com/zh/company/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arcbos.com/company/"/>
+  </url>
+  <url>
+    <loc>https://arcbos.com/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arcbos.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://arcbos.com/zh/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arcbos.com/contact/"/>
+  </url>
+  <url>
+    <loc>https://arcbos.com/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arcbos.com/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://arcbos.com/zh/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arcbos.com/privacy/"/>
+  </url>
+  <url>
+    <loc>https://arcbos.com/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arcbos.com/terms/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://arcbos.com/zh/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arcbos.com/terms/"/>
+  </url>
+  <url>
+    <loc>https://arcbos.com/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arcbos.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://arcbos.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arcbos.com/"/>
+  </url>
+  <url>
+    <loc>https://arcbos.com/zh/snowbot/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arcbos.com/snowbot/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://arcbos.com/zh/snowbot/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arcbos.com/snowbot/"/>
+  </url>
+  <url>
+    <loc>https://arcbos.com/zh/technology/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arcbos.com/technology/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://arcbos.com/zh/technology/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arcbos.com/technology/"/>
+  </url>
+  <url>
+    <loc>https://arcbos.com/zh/pilot/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arcbos.com/pilot/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://arcbos.com/zh/pilot/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arcbos.com/pilot/"/>
+  </url>
+  <url>
+    <loc>https://arcbos.com/zh/company/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arcbos.com/company/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://arcbos.com/zh/company/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arcbos.com/company/"/>
+  </url>
+  <url>
+    <loc>https://arcbos.com/zh/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arcbos.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://arcbos.com/zh/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arcbos.com/contact/"/>
+  </url>
+  <url>
+    <loc>https://arcbos.com/zh/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arcbos.com/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://arcbos.com/zh/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arcbos.com/privacy/"/>
+  </url>
+  <url>
+    <loc>https://arcbos.com/zh/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arcbos.com/terms/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://arcbos.com/zh/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arcbos.com/terms/"/>
+  </url>
 </urlset>
