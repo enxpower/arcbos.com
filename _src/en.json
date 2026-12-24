@@ -25,7 +25,8 @@
     "diagram.out.1": "Continue",
     "diagram.out.2": "Slow down",
     "diagram.out.3": "Change the job",
-    "diagram.out.4": "Stop"
+    "diagram.out.4": "Stop",
+    "language": "中文"
   },
   "home": {
     "title": "ARCBOS: Autonomous snow removal for commercial sites",

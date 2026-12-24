@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>技术｜让机器知道何时该停｜ARCBOS</title>
+<meta name="description" content="自主除雪难在哪里，自主能力完整性（ACI）是什么意思，我们打算怎么验证。研究还在进行。">
+<link rel="canonical" href="https://arcbos.com/zh/technology/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ARCBOS">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://arcbos.com/zh/technology/">
+<meta property="og:title" content="技术｜让机器知道何时该停｜ARCBOS">
+<meta property="og:description" content="自主除雪难在哪里，自主能力完整性（ACI）是什么意思，我们打算怎么验证。研究还在进行。">
+<meta property="og:image" content="https://arcbos.com/assets/og/technology-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="路线好画，分寸难拿。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D0F11">
+<link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/logo/icon-180.png">
+<link rel="preload" href="/assets/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/noto-serif-sc-700-site.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>document.documentElement.className="js"</script>
+<script src="/assets/js/menu.js" defer></script>
+<link rel="alternate" hreflang="en" href="https://arcbos.com/technology/">
+<link rel="alternate" hreflang="zh-CN" href="https://arcbos.com/zh/technology/">
+<link rel="alternate" hreflang="x-default" href="https://arcbos.com/technology/">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/zh/"><img src="/assets/logo/arcbos-logo-dark.svg" width="323" height="96" alt="ARCBOS 首页"></a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" data-open="菜单" data-close="关闭">菜单</button>
+    <nav id="menu" class="menu">
+      <a class="btn menu-cta" href="/zh/contact/#pilot">洽谈试点</a>
+      <ul><li><a href="/zh/snowbot/">SnowBot</a></li><li><a href="/zh/technology/" aria-current="page">技术</a></li><li><a href="/zh/pilot/">试点</a></li><li><a href="/zh/company/">公司</a></li><li><a href="/zh/contact/">联系</a></li><li class="language"><a href="/technology/" lang="en" hreflang="en">English</a></li></ul>
+      <a class="btn header-cta" href="/zh/contact/#pilot">洽谈试点</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<section class="hero dark"><div class="wrap">
+  <p class="label">研究进行中</p>
+  <h1>路线好画，<wbr>分寸难拿。</h1>
+  <p class="intro">一台自己干活的除雪机器，得能察觉到眼前的情况已经超出了自己的能力。我们花心思最多的就是这件事。</p>
+</div></section>
+<section><div class="wrap split">
+  <h2>雪会给机器人<wbr>添哪些麻烦</h2>
+  <ul class="cards two"><li class="card"><h3>看不见地面</h3><p>车道线和路沿都被盖住。一夜之间，雪堆就能改变场地的样子，昨天的地图对不上了。</p></li><li class="card"><h3>抓不住地</h3><p>压实的雪和冰面会让履带打滑。偏偏在要紧的时候，靠履带算出来的距离可能是错的。</p></li><li class="card"><h3>吃力不均</h3><p>干雪和湿雪给绞龙的负载差得很远。往前走用多少力、清雪用多少力，得随时调。</p></li><li class="card"><h3>信号会断</h3><p>传感器会被雪糊住，网络会断。机器的安全不能指望远处的某个人。</p></li></ul>
+</div></section>
+<section class="dark"><div class="wrap split">
+  <h2>自主能力<wbr>完整性（ACI）</h2>
+  <div class="prose">
+    <p>这些问题平时多半是一个一个单独处理的。我们把它们放在一起研究，因为在真实场地上，它们就是一起来的。</p>
+    <p>思路是把定位有多可信、履带抓地怎么样、除雪负载多大、通信是否正常，合成一个持续更新的估计：机器现在还剩多少可控能力。再由这个估计决定它接下来可以做什么：继续、减速、调整作业，还是停下。</p>
+    <p class="note">ACI 是我们给这项研究起的工作名称。它不是行业标准，也还不是做好的产品功能，目前没有性能结论可以公布。</p>
+  </div>
+</div>
+<div class="wrap">
+  <figure class="diagram">
+    <svg class="aci wide" viewBox="0 0 720 244" role="img" aria-labelledby="aci-wide-t aci-wide-d"><title id="aci-wide-t">还剩多少可控能力？</title><desc id="aci-wide-d">定位、附着、负载、通信 → 还剩多少可控能力？ → 继续、减速、调整作业、停下</desc><path class="wire" d="M130 32C190 32 190 122 250 122"/><circle class="dot" cx="130" cy="32" r="3"/><path class="wire" d="M130 92C190 92 190 122 250 122"/><circle class="dot" cx="130" cy="92" r="3"/><path class="wire" d="M130 152C190 152 190 122 250 122"/><circle class="dot" cx="130" cy="152" r="3"/><path class="wire" d="M130 212C190 212 190 122 250 122"/><circle class="dot" cx="130" cy="212" r="3"/><path class="wire" d="M470 122C530 122 530 32 572 32"/><path class="arrow" d="M572 27l8 5l-8 5z"/><path class="wire" d="M470 122C530 122 530 92 572 92"/><path class="arrow" d="M572 87l8 5l-8 5z"/><path class="wire" d="M470 122C530 122 530 152 572 152"/><path class="arrow" d="M572 147l8 5l-8 5z"/><path class="wire" d="M470 122C530 122 530 212 572 212"/><path class="arrow" d="M572 207l8 5l-8 5z"/><rect class="node" x="4" y="10" width="126" height="44" rx="4"/><text x="67" y="38" text-anchor="middle">定位</text><rect class="node" x="4" y="70" width="126" height="44" rx="4"/><text x="67" y="98" text-anchor="middle">附着</text><rect class="node" x="4" y="130" width="126" height="44" rx="4"/><text x="67" y="158" text-anchor="middle">负载</text><rect class="node" x="4" y="190" width="126" height="44" rx="4"/><text x="67" y="218" text-anchor="middle">通信</text><rect class="node" x="580" y="10" width="136" height="44" rx="4"/><text x="648" y="38" text-anchor="middle">继续</text><rect class="node" x="580" y="70" width="136" height="44" rx="4"/><text x="648" y="98" text-anchor="middle">减速</text><rect class="node" x="580" y="130" width="136" height="44" rx="4"/><text x="648" y="158" text-anchor="middle">调整作业</text><rect class="node" x="580" y="190" width="136" height="44" rx="4"/><text x="648" y="218" text-anchor="middle">停下</text><rect class="core" x="250" y="72" width="220" height="100" rx="4"/><text class="big" x="360" y="116" text-anchor="middle">还剩多少</text><text class="big" x="360" y="143" text-anchor="middle">可控能力？</text></svg><svg class="aci tall" viewBox="0 0 320 408" role="img" aria-labelledby="aci-tall-t aci-tall-d"><title id="aci-tall-t">还剩多少可控能力？</title><desc id="aci-tall-d">定位、附着、负载、通信 → 还剩多少可控能力？ → 继续、减速、调整作业、停下</desc><path class="wire" d="M160 26V164"/><path class="wire" d="M150 26H170"/><path class="wire" d="M150 84H170"/><path class="wire" d="M160 264V382"/><path class="wire" d="M150 324H170"/><path class="wire" d="M150 382H170"/><rect class="node" x="4" y="4" width="150" height="44" rx="4"/><text x="79" y="32" text-anchor="middle">定位</text><rect class="node" x="166" y="4" width="150" height="44" rx="4"/><text x="241" y="32" text-anchor="middle">附着</text><rect class="node" x="4" y="62" width="150" height="44" rx="4"/><text x="79" y="90" text-anchor="middle">负载</text><rect class="node" x="166" y="62" width="150" height="44" rx="4"/><text x="241" y="90" text-anchor="middle">通信</text><rect class="node" x="4" y="302" width="150" height="44" rx="4"/><text x="79" y="330" text-anchor="middle">继续</text><rect class="node" x="166" y="302" width="150" height="44" rx="4"/><text x="241" y="330" text-anchor="middle">减速</text><rect class="node" x="4" y="360" width="150" height="44" rx="4"/><text x="79" y="388" text-anchor="middle">调整作业</text><rect class="node" x="166" y="360" width="150" height="44" rx="4"/><text x="241" y="388" text-anchor="middle">停下</text><path class="arrow" d="M155 156l5 8l5-8z"/><path class="arrow" d="M155 292l5 8l5-8z"/><rect class="core" x="40" y="164" width="240" height="100" rx="4"/><text class="big" x="160" y="208" text-anchor="middle">还剩多少</text><text class="big" x="160" y="235" text-anchor="middle">可控能力？</text></svg>
+    <figcaption>研究思路示意，不是测试数据。</figcaption>
+  </figure>
+</div></section>
+<section><div class="wrap split">
+  <h2>我们打算<wbr>怎么验证</h2>
+  <div class="prose">
+    <p>一次顺利的演示说明不了多少问题。我们要的测试得能重复做，还得把出状况的情形放进去。</p>
+    <ul class="rows"><li class="is-1"><strong>感知变差时<span class="mark">。</span></strong>把正常条件和传感器被遮挡、环境变了样的情况对比，看机器能不能察觉到差别。</li><li class="is-2"><strong>打滑和负载<span class="mark">。</span></strong>在干雪、湿雪和卡堵时，测量行走和除雪怎样互相影响。</li><li class="is-3"><strong>通信中断<span class="mark">。</span></strong>故意把网络断掉，看机器自己怎么处理，连上以后又怎么接着干。</li><li class="is-4"><strong>低温<span class="mark">。</span></strong>在真实硬件上测低温下能用多少电、充电受什么限制、电气保护是否有效。</li></ul>
+    <p class="note">该停的时候停下，就是对的结果。我们不会只因为机器跑得更久，就说它更聪明。</p>
+  </div>
+</div></section>
+<section class="tint"><div class="wrap split">
+  <h2>哪些自己做，<wbr>哪些向外买</h2>
+  <div class="prose"><p>产品定义、核心研发、系统集成和质量要求由 ARCBOS 主导。电机、传感器、电池等成熟部件，向有经验的供应商采购。</p></div>
+</div></section>
+<section class="end dark"><div class="wrap">
+  <h2>你也在研究<wbr>类似的问题？</h2>
+  <p class="intro">欢迎研究人员、部件供应商和一线冬季作业的朋友来信。</p>
+  <p class="actions"><a class="btn" href="/zh/contact/#pilot">洽谈试点</a> <a class="more" href="/zh/contact/#other">其他联系方式</a></p>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="/assets/logo/arcbos-logo-dark.svg" width="323" height="96" alt="" loading="lazy">
+    <p>SnowBot 正在工程开发中。本站的产品图都是设计效果图。</p>
+    <p><strong>上海阿克博斯技术有限公司</strong><br>上海市青浦区公园路 348 号 7 层</p>
+    <div class="footer-bottom">
+      <span>© 2026 上海阿克博斯技术有限公司</span>
+      <span class="footer-links"><a href="/technology/" lang="en" hreflang="en">English</a> <a href="/zh/privacy/">隐私</a> <a href="/zh/terms/">条款</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

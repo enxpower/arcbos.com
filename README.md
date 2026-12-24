@@ -6,10 +6,12 @@ This repository is public. Do not commit internal notes, unconfirmed plans, cust
 
 ## Change the text
 
-1. Edit `_src/en.json`. Shared details such as the address, email and status date are in `_src/site.json`.
+1. Edit `_src/en.json` and `_src/zh.json` together. Both languages must state the same facts. Shared details such as the address, email and status date are in `_src/site.json`.
 2. Run `python3 _tools/build.py`.
 3. Run `python3 _tools/check.py`.
 4. Commit the source and the generated pages together, and open a pull request.
+
+In a Chinese heading, `|` marks a good place for a line break. It is not shown on the page.
 
 Do not edit the generated `index.html` files. The check fails if they differ from `_src`.
 
@@ -18,7 +20,7 @@ Do not edit the generated `index.html` files. The check fails if they differ fro
 | Path | What it is |
 |---|---|
 | `_src/` | Text, page templates, site details and the list of old addresses that redirect |
-| `_tools/` | Build and check scripts, which need only Python 3. Two picture tools, used rarely, need more (see Pictures) |
+| `_tools/` | Build and check scripts, which need only Python 3. The picture and font tools, used rarely, need more (see Pictures and Fonts) |
 | `assets/` | CSS, the menu script, fonts, logo, product pictures and share pictures |
 | everything else | Generated pages |
 
@@ -29,7 +31,7 @@ Earlier versions of this README said that a build step should live in a new repo
 ## Rules
 
 - Say only what is true today. Mark goals as goals and later work as later. The company owner confirms any change to product status before it is published.
-- Update `status_date_en` in `_src/site.json` whenever the project status changes.
+- Update `status_date_en` and `status_date_zh` in `_src/site.json` whenever the project status changes.
 - Every old address must keep working. Add moved pages to `redirects` in `_src/site.json`.
 - `/contact/` is linked from other sites and must stay where it is.
 - No analytics, cookies or third-party requests. If that changes, update the privacy page first.
@@ -54,4 +56,6 @@ Revert the merge commit with `git revert -m 1 <merge commit>`, open a pull reque
 
 ## Fonts
 
-Oswald, Archivo and JetBrains Mono are used under the SIL Open Font License. The licenses are in `assets/fonts/`.
+The Chinese heading font holds only the characters that the headings use. After changing a Chinese heading, run `python3 _tools/zh_font.py NotoSerifSC-Bold.ttf`. It needs fonttools, brotli and the full font file from Google Fonts. The check fails if a character is missing.
+
+Oswald, Archivo, JetBrains Mono and Noto Serif SC are used under the SIL Open Font License. The licenses are in `assets/fonts/`.

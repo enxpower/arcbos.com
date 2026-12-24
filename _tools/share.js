@@ -11,11 +11,11 @@ const server = http.createServer((q, r) => {
   if (!file.startsWith(root + "/assets")) return r.writeHead(200, { "content-type": "text/html" }).end("<!doctype html>");
   r.writeHead(200, { "content-type": TYPES[path.extname(file)] || "application/octet-stream" }).end(fs.readFileSync(file));
 });
-const card = (title, label, photo) => `<!doctype html><link rel="stylesheet" href="/assets/css/site.css"><style>
+const card = (lang, title, label, photo) => `<!doctype html><html lang="${lang === "zh" ? "zh-CN" : lang}"><link rel="stylesheet" href="/assets/css/site.css"><style>
 body{display:block;width:1200px;height:630px;min-height:0;overflow:hidden;background:#0D0F11;position:relative}
 .photo{position:absolute;right:0;top:0;width:770px;height:433px}
 .logo{position:absolute;left:56px;top:52px;width:229px;height:68px}
-h1{position:absolute;left:56px;bottom:46px;width:1088px;max-width:none;font-size:${photo ? 60 : 96}px;line-height:1.14}
+h1{position:absolute;left:56px;bottom:46px;width:1088px;max-width:none;font-size:${photo ? 60 : 96}px!important;line-height:1.14!important}
 .tag{position:absolute;right:20px;top:371px;background:#0D0F11;color:#F4F6F7;font:500 21px/1 var(--mono);padding:11px 14px;border-radius:4px}
 </style><body class="dark">${photo ? '<img class="photo" src="/assets/img/snowbot-lights-1672.jpg">' : ""}
 <img class="logo" src="/assets/logo/arcbos-logo-dark.svg"><h1>${title}</h1>${photo ? `<div class="tag">${label}</div>` : ""}`;
@@ -32,7 +32,7 @@ server.listen(0, async () => {
   for (const lang of langs) {
     const text = JSON.parse(fs.readFileSync(`${root}/_src/${lang}.json`));
     for (const name of Object.keys(text)) {
-      if (text[name].share) await shot(card(text[name].share, text.common["share.label"], !["privacy", "terms"].includes(name)), `${root}/assets/og/${name}-${lang}.png`);
+      if (text[name].share) await shot(card(lang, text[name].share.replace(/(?<=\S)\|(?=\S)/g, "<wbr>"), text.common["share.label"], !["privacy", "terms"].includes(name)), `${root}/assets/og/${name}-${lang}.png`);
     }
   }
   await page.setViewportSize({ width: 180, height: 180 });

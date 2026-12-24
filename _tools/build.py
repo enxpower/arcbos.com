@@ -37,8 +37,12 @@ def aci_diagram(words, boxed):
     ins = [words[f"diagram.in.{i}"] for i in range(1, 5)]
     outs = [words[f"diagram.out.{i}"] for i in range(1, 5)]
     question = words["diagram.question"]
-    head, tail = question.rsplit(" ", 2)[0], " ".join(question.rsplit(" ", 2)[1:])
-    desc = f'{", ".join(ins)} \u2192 {question} \u2192 {", ".join(outs)}'
+    if " " in question:
+        head, tail = question.rsplit(" ", 2)[0], " ".join(question.rsplit(" ", 2)[1:])
+    else:
+        head, tail = question[:len(question) // 2], question[len(question) // 2:]
+    comma = ", " if " " in question else "、"
+    desc = f'{comma.join(ins)} \u2192 {question} \u2192 {comma.join(outs)}'
 
     def node(x, y, w, text):
         if boxed:
@@ -84,15 +88,20 @@ MODULE_ICONS = (
 
 
 def esc(text):
-    text = html.escape(fill(text), quote=False)
+    # "|" marks a good place to break a Chinese heading. English text never uses it unspaced.
+    text = re.sub(r"(?<=\S)\|(?=\S)|(?<= )\|(?=\S)", "<wbr>", html.escape(fill(text), quote=False))
     email = SITE["email"]
     return text.replace(email, f'<a href="mailto:{email}">{email}</a>')
 
 
 def lead(text):
-    """'Chassis and drive. Tracks, ...' becomes a bold lead and the rest."""
-    head, rest = re.match(r"(.+?[.。：])\s*(.*)", text, re.S).groups()
-    return f"<strong>{esc(head)}</strong> {esc(rest)}"
+    """'Chassis and drive. Tracks, ...' becomes a bold lead and the rest.
+
+    The mark after the lead is wrapped so that CSS can hide it where the lead stands on its own line.
+    """
+    head, mark, rest = re.match(r"(.+?)([.。：])\s*(.*)", text, re.S).groups()
+    space = " " if mark == "." else ""
+    return f'<strong>{esc(head)}<span class="mark">{mark}</span></strong>{space}{esc(rest)}'
 
 
 class Page:
@@ -115,7 +124,7 @@ class Page:
         if kind == "u":
             return self.url(arg)
         if kind == "attr":
-            return html.escape(fill(t[arg]))
+            return html.escape(re.sub(r"(?<! )\|(?! )", "", fill(t[arg])) if self.lang == "zh" else fill(t[arg]))
         if kind == "mailto":
             return html.escape(SITE[f"pilot_mailto_{self.lang}"])
         if kind == "cards":
@@ -156,7 +165,8 @@ class Page:
                 body, subject = re.fullmatch(r"(.+?)\s*(?:Subject: |主题：)(.+)", t[f"other.{i}"]).groups()
                 href = f'mailto:{SITE["email"]}?subject={quote(subject)}'
                 label = t[f"other.{i}"][len(body):].strip()
-                out.append(f'<li>{esc(body)} <a href="{href}">{esc(label)}</a></li>')
+                space = " " if self.lang == "en" else ""
+                out.append(f'<li>{esc(body)}{space}<a href="{href}">{esc(label)}</a></li>')
             return "".join(out)
         if kind == "sections":
             return "".join(f'<section><h2>{esc(t[f"{i}.title"])}</h2><p>{esc(t[f"{i}.text"])}</p></section>'
@@ -171,24 +181,38 @@ class Page:
         for i, name in enumerate(("snowbot", "technology", "pilot", "company", "contact"), 1):
             here = ' aria-current="page"' if name == self.name else ""
             items.append(f'<li><a href="{self.url(PAGES[name])}"{here}>{esc(self.common[f"nav.{i}"])}</a></li>')
+        items.append(f'<li class="language">{self.language_link()}</li>')
         return "".join(items)
+
+    def language_link(self):
+        """A link to this same page in the other language."""
+        other = "zh" if self.lang == "en" else "en"
+        code = HTML_LANG[other]
+        return f'<a href="{Page(self.name, other).url(PAGES[self.name])}" lang="{code}" hreflang="{code}">{self.common["language"]}</a>'
 
     def build(self):
         layout = (SRC / "layout.html").read_text("utf-8")
         body = self.render((SRC / "pages" / f"{self.name}.html").read_text("utf-8").strip())
         canonical = SITE["base_url"] + self.url(PAGES[self.name])
-        extra = ""
+        extra = alternates(PAGES[self.name], '<link rel="alternate" hreflang="{}" href="{}">\n')
         if self.name == "home":
             data = {"@context": "https://schema.org", "@type": "Organization", "name": "ARCBOS",
                     "url": SITE["base_url"] + "/", "logo": SITE["base_url"] + "/assets/logo/icon-180.png", "email": SITE["email"], "legalName": SITE[f"legal_{self.lang}"]}
-            extra = f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n'
+            extra += f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n'
         menu_open, menu_close = self.common["menu"].split(" / ")
         privacy, terms = self.common["footer.links"].split(" · ")
-        slots = {"LANG": HTML_LANG[self.lang], "CANONICAL": canonical, "PAGE": self.name, "CODE": self.lang, "BASE": SITE["base_url"],
+        slots = {"LANGUAGE": self.language_link(), "LANG": HTML_LANG[self.lang], "CANONICAL": canonical, "PAGE": self.name, "CODE": self.lang, "BASE": SITE["base_url"],
+                 "HEADING_FONT": {"en": "oswald-latin-600-normal", "zh": "noto-serif-sc-700-site"}[self.lang],
                  "LOCALE": {"en": "en_US", "zh": "zh_CN"}[self.lang], "EXTRA": extra, "NAV": self.nav(), "MAIN": body,
                  "MENU_OPEN": menu_open, "MENU_CLOSE": menu_close, "PRIVACY": esc(privacy), "TERMS": esc(terms)}
         out = self.render(re.sub(r"%%(\w+)%%", lambda m: m[0] if m[1] == "MAIN" else slots[m[1]], layout))
         return out.replace("%%MAIN%%", body)
+
+
+def alternates(path, form):
+    """The same page in each language, plus the default for everyone else."""
+    urls = {HTML_LANG[lang]: SITE["base_url"] + ("" if lang == "en" else "/zh") + path for lang in SITE["languages"]}
+    return "".join(form.format(code, url) for code, url in [*urls.items(), ("x-default", urls["en"])])
 
 
 def redirect(target):
@@ -199,6 +223,15 @@ def redirect(target):
             f'<p>This page has moved. <a href="{target}">{SITE["base_url"]}{target}</a></p>\n</body>\n</html>\n')
 
 
+def heading_characters():
+    """Every character the Chinese pages show in a large heading or on a share picture."""
+    text = json.loads((SRC / "zh.json").read_text("utf-8"))
+    found = "".join(text[name]["share"] for name in PAGES)
+    for name in PAGES:
+        found += "".join(re.findall(r"<h[12][^>]*>(.*?)</h[12]>", Page(name, "zh").build()))
+    return set(re.sub(r"<.*?>|\s|\|", "", found))
+
+
 def outputs():
     """Every generated file as {relative path: text}."""
     files, urls = {}, []
@@ -207,13 +240,16 @@ def outputs():
             page = Page(name, lang)
             path = page.url(PAGES[name])
             files[path.lstrip("/") + "index.html"] = page.build()
-            urls.append(SITE["base_url"] + path)
+            urls.append((SITE["base_url"] + path, PAGES[name]))
     for old, new in SITE["redirects"].items():
         files[old.lstrip("/") + ("index.html" if old.endswith("/") else "")] = redirect(new)
     files["404.html"] = Page("notfound", "en").render((SRC / "404.html").read_text("utf-8"))
     files["robots.txt"] = f'User-agent: *\nAllow: /\n\nSitemap: {SITE["base_url"]}/sitemap.xml\n'
-    files["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                            + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+    files["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+                            + "".join(
+                                "  <url>\n    <loc>" + u + "</loc>\n"
+                                + alternates(path, '    <xhtml:link rel="alternate" hreflang="{}" href="{}"/>\n')
+                                + "  </url>\n" for u, path in urls) + "</urlset>\n")
     return files
 
 
