@@ -205,6 +205,10 @@ td{ font:500 16px/1.7 var(--mono); color:var(--head); }
   .stages > li{ grid-template-columns:4fr 8fr; gap:32px; padding:32px 0; }
   .split{ grid-template-columns:4fr 8fr; gap:40px; }
   .contact{ grid-template-columns:7fr 5fr; gap:72px; }
+  /* As wide as the text above it. The drawing scales up, so its lettering is set smaller. */
+  .diagram.full .aci.wide{ max-width:none; }
+  .diagram.full .aci.wide text{ font-size:14px; }
+  .diagram.full .aci.wide .big{ font-size:16px; }
 }
 /* Chinese */
 :lang(zh){ --sans:Archivo,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; --display:"Noto Serif SC","Songti SC",SimSun,serif; }
