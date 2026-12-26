@@ -9,7 +9,7 @@ This repository is public. Do not commit internal notes, unconfirmed plans, cust
 1. Edit `_src/en.json` and `_src/zh.json` together. Both languages must state the same facts. Shared details such as the address, email and status date are in `_src/site.json`.
 2. Run `python3 _tools/build.py`.
 3. Run `python3 _tools/check.py`.
-4. Commit the source and the generated pages together, and open a pull request.
+4. Commit the source and the generated pages together, and open a pull request. GitHub runs the same check on every pull request.
 
 In a Chinese heading, `|` marks a good place for a line break. It is not shown on the page.
 
